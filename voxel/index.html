@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>创造大陆 · 体素三维复原原型</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 全屏三维舞台 ============ -->
+<div class="stage" id="vStage">
+  <div class="stage-bg" aria-hidden="true"></div>
+  <canvas id="vCanvas"></canvas>
+  <div class="voverlay" id="vOverlay">正在准备三维视图…</div>
+  <div class="vhint">左键拖动旋转 · 右键 / Shift+拖动平移 · 滚轮缩放</div>
+  <div class="vfoot" id="vFoot"></div>
+</div>
+
+<!-- ============ 顶部悬浮栏 ============ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="../index.html" title="返回创造大陆纪念页"><i></i><span>创造大陆</span><em>时光机</em></a>
+  <a class="toplink" href="../stats.html" title="查看玩家数据统计总结">数据统计 →</a>
+  <div class="tb-mid">
+    <div class="vtitle" id="vTitle">正在载入……</div>
+    <div class="vmeta" id="vMeta">全屏三维预览 · 从面板搜索建筑或翻开地图日历</div>
+  </div>
+  <div class="tb-right">
+    <button id="vReset" type="button" title="重置视角"><span class="ll">重置视角</span><span class="ls">重置</span></button>
+    <button id="vAuto" type="button" class="on" aria-pressed="true" title="自动旋转"><span class="ll">自动旋转</span><span class="ls">自动</span></button>
+    <button id="togBuild" type="button" class="tog" aria-expanded="false" title="玩家建筑搜索"><span class="ll">建筑搜索</span><span class="ls">建筑</span></button>
+    <button id="togCal" type="button" class="tog" aria-expanded="false" title="地图日历"><span class="ll">地图日历</span><span class="ls">日历</span></button>
+  </div>
+</header>
+
+<!-- ============ 01 玩家建筑 · 悬浮面板 ============ -->
+<aside class="panel" id="panelBuild" aria-label="玩家建筑搜索">
+  <div class="phead">
+    <div class="ptitle">
+      <span class="sec-tag b">01 · 玩家建筑</span>
+      <span class="pcount">共 <b id="bCount">…</b> 条</span>
+    </div>
+    <button class="pclose" id="closeBuild" type="button" aria-label="收起建筑面板">×</button>
+  </div>
+  <div class="pbody">
+    <div class="qform">
+      <input id="bSearch" type="text" placeholder="昵称 / userId / 建筑名" autocomplete="off">
+      <button id="bSearchBtn" type="button" class="btn-blue">搜索</button>
+      <button id="bRandomBtn" type="button" class="btn-yellow">随机一条</button>
+    </div>
+    <div class="qdemo" id="bStatus">正在加载建筑索引…</div>
+    <div class="rec-list" id="bResults"></div>
+  </div>
+</aside>
+
+<!-- ============ 02 地图日历 · 悬浮面板 ============ -->
+<aside class="panel" id="panelCal" aria-label="地图日历">
+  <div class="phead">
+    <div class="ptitle">
+      <span class="sec-tag">02 · 地图日历</span>
+      <span class="pcount"><b id="mCount">…</b> 条 · 可查看 <b id="mCan">…</b></span>
+    </div>
+    <button class="pclose" id="closeCal" type="button" aria-label="收起日历面板">×</button>
+  </div>
+  <div class="pbody">
+    <div class="cal-range" id="mRange">…</div>
+    <div class="cal-card">
+      <div class="cal-head">
+        <button id="calPrev" type="button">‹ 上月</button>
+        <div class="cal-title" id="calTitle">—</div>
+        <button id="calNext" type="button">下月 ›</button>
+      </div>
+      <div class="cal-week">
+        <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i class="lg lg-has"></i>有存档记录</span>
+        <span><i class="lg lg-sel"></i>当前选中</span>
+        <span><i class="lg lg-plain"></i>无记录</span>
+      </div>
+      <div class="cal-note">格内数字：<b class="cn-tot">总快照数</b> / <b class="cn-can">可查看数</b></div>
+    </div>
+    <div class="day-panel">
+      <div class="day-head" id="dayTitle">请选择日期</div>
+      <div class="day-list" id="dayList"></div>
+    </div>
+  </div>
+</aside>
+
+<script src="renderer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

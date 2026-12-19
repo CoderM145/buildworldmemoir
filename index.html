@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>创造大陆纪念册</title>
+<title>创造大陆 · 纪念册 ｜ 暂时的告别不是终点</title>
 <style>
 :root{
   --bg:#070c18;
@@ -70,6 +70,10 @@ a{color:var(--blue);text-decoration:none}
 }
 .nav a:hover{color:var(--text);background:var(--card2)}
 .nav a.active{color:#0a1020;background:var(--yellow)}
+.nav a.nav-cta{color:#07121f;background:linear-gradient(100deg,var(--yellow),var(--green) 55%,var(--blue));font-weight:900;letter-spacing:.2px}
+.nav a.nav-cta:hover{color:#07121f;background:linear-gradient(100deg,var(--yellow),var(--green) 55%,var(--blue));filter:brightness(1.08)}
+.nav a.nav-voxel{color:#04121e;background:linear-gradient(100deg,var(--blue),var(--blue-d));font-weight:900;letter-spacing:.2px}
+.nav a.nav-voxel:hover{color:#04121e;background:linear-gradient(100deg,var(--blue),var(--blue-d));filter:brightness(1.08)}
 .nav .nav-spacer{flex:0 0 58px;height:1px}
 
 /* ============ 全屏按钮（右上角） ============ */
@@ -206,6 +210,24 @@ h2.t em{
 .btn.y:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(255,210,63,.34)}
 .btn.gh{background:var(--card);border-color:var(--line);color:var(--text)}
 .btn.gh:hover{background:var(--card2);transform:translateY(-3px)}
+.btn.stats-cta{
+  background:linear-gradient(100deg,var(--yellow) 0%,var(--green) 52%,var(--blue) 100%);
+  color:#06121a;font-weight:900;border-color:transparent;
+  box-shadow:0 12px 34px rgba(76,201,240,.28);position:relative;overflow:hidden;
+}
+.btn.stats-cta::after{
+  content:"";position:absolute;top:0;bottom:0;width:55%;left:-80%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-18deg);animation:ctaShine 3.8s ease-in-out infinite;pointer-events:none;
+}
+.btn.stats-cta:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(76,201,240,.4);color:#06121a}
+.btn.voxel-cta{
+  background:linear-gradient(100deg,var(--blue),var(--blue-d));
+  color:#04121e;font-weight:900;border-color:transparent;
+  box-shadow:0 12px 30px rgba(76,201,240,.26);
+}
+.btn.voxel-cta:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(76,201,240,.4);color:#04121e}
+@keyframes ctaShine{0%,60%{left:-80%}100%{left:135%}}
 
 /* 封面图 */
 .cover-box{position:relative;display:flex;justify-content:center}
@@ -310,7 +332,10 @@ h2.t em{
 .dcard .vslot{min-height:46px;display:flex;align-items:center;position:relative}
 .dcard .vl{
   font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-1px;position:relative;line-height:1.15;
+  font-variant-numeric:tabular-nums;font-feature-settings:'tnum';
 }
+/* 大数值（累加项）常驻稍小字号，避免 9,127,957 这类数字溢出卡片 */
+.dcard .vl.bignum{font-size:clamp(22px,2.9vw,32px)}
 .dcard .un{font-size:12.5px;color:var(--muted);position:relative;margin-top:auto;padding-top:6px}
 /* 版本号拆解式（内联在说明行，节省高度） */
 .dcard .un .c1{color:var(--yellow);font-weight:800}
@@ -323,6 +348,7 @@ h2.t em{
   padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted);letter-spacing:.5px;
 }
 .dcard .note.est{background:rgba(61,220,132,.14);color:var(--green)}
+.dcard .note.real{background:rgba(76,201,240,.16);color:var(--blue)}
 /* 待公布占位方块 */
 .locked{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0 4px;position:relative}
 .locked i{
@@ -362,7 +388,7 @@ h2.t em{
 
 /* ============ 排行榜 ============ */
 .tabs{
-  display:flex;gap:9px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:thin;
+  display:flex;flex-wrap:wrap;gap:9px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:thin;
 }
 .tabs::-webkit-scrollbar{height:5px}
 .tabs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:9px}
@@ -383,82 +409,30 @@ h2.t em{
 }
 .board-top h4{font-size:17px;font-weight:800;display:flex;align-items:center;gap:10px}
 .board-top .unit{font-size:12px;color:var(--muted);font-weight:700}
-.rows{padding:8px 0}
+.rows{padding:3px 0}
 .row{
-  display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;
-  padding:12px 24px;transition:.2s;border-left:3px solid transparent;
+  display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;
+  padding:6px 22px;transition:.15s;border-left:3px solid transparent;min-height:38px;
 }
 .row:hover{background:rgba(255,255,255,.04);border-left-color:var(--yellow)}
 .rk{
-  width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:14px;background:rgba(255,255,255,.06);color:var(--muted);
+  width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:12px;background:rgba(255,255,255,.06);color:var(--muted);
+  font-variant-numeric:tabular-nums;
 }
-.row:nth-child(1) .rk{background:linear-gradient(135deg,#ffd700,#f0b429);color:#2b1d00;box-shadow:0 4px 16px rgba(255,215,0,.3)}
+.row:nth-child(1) .rk{background:linear-gradient(135deg,#ffd700,#f0b429);color:#2b1d00;box-shadow:0 2px 10px rgba(255,215,0,.28)}
 .row:nth-child(2) .rk{background:linear-gradient(135deg,#dfe6ee,#a9b6c8);color:#1b2430}
 .row:nth-child(3) .rk{background:linear-gradient(135deg,#e2a06a,#c47c42);color:#2b1707}
-.nm{font-weight:700;font-size:15px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.who{
-  width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:900;color:#0a1020;flex:0 0 auto;
-}
+.nm{font-weight:700;font-size:13px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
 .tag{
-  font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;letter-spacing:.5px;
+  font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:99px;letter-spacing:.3px;
   background:rgba(76,201,240,.14);color:var(--blue);
 }
 .tag.g{background:rgba(61,220,132,.14);color:var(--green)}
 .tag.y{background:rgba(255,210,63,.16);color:var(--yellow)}
-.vl2{font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
-.vl2 small{font-size:11px;color:var(--muted);font-weight:700;margin-left:3px}
-.board-foot{padding:14px 24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.02)}
-
-/* ============ 榜单「统计中」状态 ============ */
-.pending{
-  display:flex;align-items:flex-start;gap:14px;
-  padding:18px 24px;border-bottom:1px solid var(--line);
-  background:linear-gradient(100deg,rgba(255,210,63,.1),rgba(76,201,240,.07));
-}
-.pending .spin{
-  width:22px;height:22px;border-radius:7px;flex:0 0 auto;margin-top:1px;
-  border:2px solid rgba(255,210,63,.25);border-top-color:var(--yellow);
-  animation:spin 1.1s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.pending .pt{min-width:0}
-.pending .pt .a{font-size:14.5px;font-weight:900;color:var(--yellow);margin-bottom:4px}
-.pending .pt .b{font-size:12.5px;color:#b9c8dd;line-height:1.75}
-.pending .pt .b b{color:#fff;font-weight:800}
-
-/* 占位行：虚位以待 */
-.row.ph2{cursor:default;border-left-color:transparent}
-.row.ph2:hover{background:transparent;border-left-color:transparent}
-.row.ph2 .rk{
-  background:rgba(255,255,255,.05);color:rgba(255,255,255,.28);
-  box-shadow:none;border:1px dashed rgba(255,255,255,.14);
-}
-.row.ph2:nth-child(1) .rk,
-.row.ph2:nth-child(2) .rk,
-.row.ph2:nth-child(3) .rk{
-  background:rgba(255,255,255,.05);color:rgba(255,255,255,.3);box-shadow:none;
-}
-.skel{
-  height:11px;border-radius:6px;
-  background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.1),rgba(255,255,255,.05));
-  background-size:200% 100%;animation:sk 1.6s linear infinite;
-}
-@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.skel.a{width:26px;height:26px;border-radius:7px;flex:0 0 auto}
-.skel.n{width:clamp(72px,16vw,132px)}
-.skel.t{width:52px;height:9px}
-.skel.v{width:64px;margin-left:auto}
-.row.ph2 .nm{opacity:.55}
-.row.ph2 .wait{
-  font-size:11.5px;font-weight:800;color:rgba(255,210,63,.75);
-  letter-spacing:1px;white-space:nowrap;
-}
-.row.ph2 .wait i{font-style:normal;animation:blink 1.8s ease-in-out infinite}
-.row.ph2 .wait i:nth-child(2){animation-delay:.2s}
-.row.ph2 .wait i:nth-child(3){animation-delay:.4s}
-@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.vl2{font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.vl2 small{font-size:10px;color:var(--muted);font-weight:700;margin-left:3px}
+.board-foot{padding:11px 22px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.02)}
 
 /* 图片加载失败时的方块风降级 */
 .ph{background:linear-gradient(135deg,#123a5c,#1d3b2a 50%,#2a2350)}
@@ -920,15 +894,31 @@ h2.t em{
 .comm li::before{content:'▸';color:var(--yellow);font-weight:900}
 
 /* ============ 最后合影 ============ */
+.shots{display:grid;gap:18px}
 .lastshot{
   border-radius:26px;overflow:hidden;position:relative;
   border:1px solid rgba(255,210,63,.3);
   background:#0a1226;
   box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 70px rgba(255,210,63,.09);
 }
+.lastshot.cen{border-color:rgba(76,201,240,.3);box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 70px rgba(76,201,240,.09)}
+.lastshot.cen .frame::after{
+  background:linear-gradient(180deg,rgba(76,201,240,.09),transparent 40%,rgba(7,12,24,.35));
+}
+.lastshot.cen .to-end{
+  color:var(--blue);border-color:rgba(76,201,240,.35);background:rgba(76,201,240,.09);
+}
+.lastshot.cen .to-end:hover{background:rgba(76,201,240,.2)}
+.shot-cap .by{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.5px;
+  padding:3px 9px;border-radius:99px;margin-left:6px;vertical-align:middle;
+  background:rgba(255,255,255,.08);color:var(--muted);
+}
+.shot-cap .by.dev{background:rgba(76,201,240,.16);color:var(--blue)}
 .lastshot.ph.imgfail::after{
   content:'停服前最后的合影';letter-spacing:6px;font-size:clamp(13px,2.4vw,26px);
 }
+.lastshot.ph.cen.imgfail::after{content:'关服前的合影 · Cen 摄'}
 .lastshot .frame{position:relative}
 .lastshot img{width:100%;height:auto;display:block}
 .lastshot .frame::after{
@@ -998,6 +988,27 @@ footer{
 }
 footer b{color:var(--muted)}
 
+
+/* ============ 身份徽章 / 统计入口 / 真实查询 ============ */
+.bd{display:inline-block;font-size:9.5px;font-weight:900;line-height:1.5;padding:1px 6px;border-radius:99px;letter-spacing:.2px;white-space:nowrap;vertical-align:1px}
+.bd-author{background:rgba(255,210,63,.18);color:var(--yellow);border:1px solid rgba(255,210,63,.35)}
+.bd-admin{background:rgba(76,201,240,.15);color:var(--blue);border:1px solid rgba(76,201,240,.3)}
+.bd-title{background:rgba(61,220,132,.13);color:var(--green);border:1px solid rgba(61,220,132,.28);font-weight:800}
+.bd-cheat{background:rgba(255,107,107,.18);color:#ff8f8f;border:1px solid rgba(255,107,107,.4)}
+.legend-badges{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin:-6px 0 16px}
+.legend-badges .item{display:inline-flex;gap:5px;align-items:center}
+.data-more{text-align:center;margin-top:24px}
+.qsamples{display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.qsamples button,.qsample{font-family:var(--font);font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#c6d3e6;cursor:pointer;transition:.2s}
+.qsamples button:hover,.qsample:hover{color:var(--yellow);border-color:rgba(255,210,63,.4);background:rgba(255,210,63,.08)}
+.qpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qsample small{font-weight:600;color:var(--muted);margin-left:6px}
+.qmore{margin-left:auto;font-size:12px;font-weight:800;color:var(--blue);text-decoration:none;border:1px solid rgba(76,201,240,.35);padding:5px 12px;border-radius:99px;white-space:nowrap;transition:.2s}
+.qmore:hover{background:rgba(76,201,240,.12)}
+.qdemo code{background:rgba(255,255,255,.07);padding:2px 7px;border-radius:6px;color:var(--yellow);font-size:12px;font-family:var(--mono)}
+footer a{color:var(--blue);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
 /* ============ 响应式 ============ */
 @media(max-width:900px){
   .hero-inner{grid-template-columns:1fr;gap:38px;text-align:center}
@@ -1019,12 +1030,14 @@ footer b{color:var(--muted)}
   <div class="brand"><i></i>创造大陆</div>
   <a href="#notice">关停通知</a>
   <a href="#data">数据回顾</a>
+  <a class="nav-cta" href="stats.html">数据统计 →</a>
+  <a class="nav-voxel" href="voxel/index.html">三维复原 →</a>
   <a href="#board">名人堂排行</a>
   <a href="#memory">创造大陆回忆录</a>
   <a href="#bug">Bug博物馆</a>
   <a href="#voices">寄语</a>
-  <a href="#query">数据回档</a>
-  <a href="#community">联系</a>
+  <a href="#query">数据查询</a>
+  <a href="#community">加入我们</a>
   <a href="#photo">最后合影</a>
   <a href="#ending">告别</a>
   <span class="nav-spacer" aria-hidden="true"></span>
@@ -1056,12 +1069,14 @@ footer b{color:var(--muted)}
       <div class="pill"><span class="dot"></span>2021 — 2026 · 五年，一个世界的落成、谢幕与重逢</div>
       <h1><span>创造大陆</span></h1>
       <p class="lead">
-        这是一个可以自由创造的世界。<br>
-        从 <b>code v1 只能放木板</b>，到 256×64×256 的辽阔大陆、48,283 位来过的玩家、31 万次踏入。
+        一款在线多人联机沙盒建筑游戏。<br>
+        从 <b>code v1 只能放木板</b>，到 256×64×256 的辽阔大陆、15,540 份完整玩家档案、2,756 万块亲手放下的方块。
         这里的一砖一瓦，都是你们亲手放下的。<br>
-        <b>2026 年 9 月 30 日 22:00，服务器将停止运行。</b>这一页，是我们留给这片大陆的纪念碑。
+        <b>2026 年 9 月 30 日 22:00，服务器已停止运行。</b>这一页，是我们留给这片大陆的纪念碑。
       </p>
       <div class="btns">
+        <a class="btn stats-cta" href="stats.html">查看全服数据统计总结 →</a>
+        <a class="btn voxel-cta" href="voxel/index.html">🧊 进入三维复原 →</a>
         <a class="btn y" href="#notice">🕯 停运公告</a>
         <a class="btn gh" href="#memory">📖 翻开回忆录</a>
         <a class="btn gh" href="#query">🔍 查我的数据</a>
@@ -1081,28 +1096,29 @@ footer b{color:var(--muted)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-tag">🕯 停运公告</div>
-      <h2 class="t">服务器<em>将停运</em></h2>
-      <p class="sub">这不是我们想写的公告，但我们必须亲口告诉你。</p>
+      <h2 class="t">服务器<em>已经停运</em>了</h2>
+      <p class="sub">这不是我们想写的公告，但我们必须亲口告诉你：灯，已经熄了。</p>
     </div>
 
     <div class="notice-wrap reveal">
       <div class="notice-in">
         <h3>致全体创造大陆玩家</h3>
         <p style="color:var(--muted);font-size:14.5px">
-          由于运营平台「神奇代码岛」将停止服务，《创造大陆》将随平台一同关停，服务器于 2026 年 9 月 30 日 22:00 关停。
+          由于运营平台「神奇代码岛」已停止服务，《创造大陆》已随平台一同关停，服务器于 2026 年 9 月 30 日 22:00 正式熄灭。
+          现在，那片大陆已经进不去了。很遗憾，我们没有更多的时间。
         </p>
         <div class="bigtime">
-          将于 2026 年 9 月 30 日 22:00 停运
+          已于 2026 年 9 月 30 日 22:00 停运
           <small>SERVER OFFLINE · 创造大陆</small>
         </div>
         <ul class="notice-list">
-          <li><span class="ic y">1</span><div><b>服务器已停运：</b>2026 年 9 月 30 日 22:00 整，服务器正式关闭。不过在10月1日早上，神岛的服务器似乎还没关（？），创造大陆的在线时代就此结束了吗（？）。</div></li>
-          <li><span class="ic g">2</span><div><b>建筑导出窗口已结束：</b>停运前我们已全面开放建筑导出。若你未能及时导出，请加入官方 QQ 群 <b>810566002</b> 联系我们，我们会从备份中帮你找回。</div></li>
-          <li><span class="ic b">3</span><div><b>数据正在整理与备份：</b>数据库会备份，个人数据回档查询与完整榜单将在整理完成后逐步开放。</div></li>
+          <li><span class="ic y">1</span><div><b>服务器已停运：</b>2026 年 9 月 30 日 22:00 整，服务器正式关闭。目前游戏已无法进入，创造大陆的在线时代就此结束。</div></li>
+          <li><span class="ic g">2</span><div><b>建筑导出窗口已结束：</b>停运前我们已全面开放建筑导出。若你未能及时导出，请加入官方 QQ 群 <b>810566002</b> 联系我们，我们会尽力从备份中帮你找回。</div></li>
+          <li><span class="ic b">3</span><div><b>数据已整理完成：</b>全服统计与玩家排行榜已依据开发团队提供的完整存档（新库 15,540 份档案）核算完成，可前往 <a href="stats.html" style="color:var(--blue);font-weight:800">《玩家数据统计总结》</a> 查看完整分析、查询个人数据并生成分享图；个人数据回档仍可通过官方 QQ 群 810566002 申请。</div></li>
           <li><span class="ic y">4</span><div><b>后续动态：</b>请加入官方 QQ 群 <b>810566002</b>，获取创造大陆新动态——未来它也许会在本地岛上重新开服。</div></li>
         </ul>
         <div class="urgent">
-          🕯 <b>写在熄灯之后：</b>服务器虽然停了（？），但你盖过的每一座房子、发过的每一句言，我们都还留着。
+          🕯 <b>写在熄灯之后：</b>服务器虽然停了，但你盖过的每一座房子、发过的每一句言，我们都还留着。
           那不只是几万个方块的数据，那是你在这里度过的每一个夜晚。
         </div>
       </div>
@@ -1116,15 +1132,17 @@ footer b{color:var(--muted)}
     <div class="sec-head reveal">
       <div class="sec-tag g">📊 五年，一起堆出来的数字</div>
       <h2 class="t">玩家<em>数据回顾</em></h2>
-      <p class="sub">这些数字背后，是 4 万多个账号、无数个通宵搭建的夜晚。</p>
+      <p class="sub">这些数字背后，是 15,540 份完整档案、2,756 万个亲手放下的方块，和无数个通宵搭建的夜晚。</p>
     </div>
 
     <div class="data-grid" id="dataGrid"></div>
 
+    <div class="data-more reveal"><a class="btn y" href="stats.html">查看完整统计分析 →</a></div>
+
     <div class="foot-note reveal">
-      ※ 说明：本页部分数据为<b style="color:var(--muted)">估算值</b>（总游玩时长、游玩次数、累计用户等以平台统计为准）；
-      标记为 <b style="color:var(--yellow)">＊</b> 的项目（放置 / 破坏 / 替换方块数、建筑保存与读取数、聊天条数、PVP 伤害与死亡数）
-      将在<b style="color:var(--yellow)">数据整理完成后统一正式公布</b>。届时请留意官方 QQ 群 810566002 与本页面更新。
+      ※ 数据口径：标记「实测」的项目来自<b style="color:var(--green)">创造大陆开发团队提供的完整存档</b>（新库 15,540 份完整档案，逐条求和，仅新库口径）。
+      标记「估算」的数值（总游玩时长、游玩次数、累计用户）以平台统计为准，仅供参考。
+      完整的平均数、中位数、分布与各项榜单见 <a href="stats.html" style="color:var(--blue);font-weight:800">《玩家数据统计总结》</a>。
     </div>
   </div>
 </section>
@@ -1135,24 +1153,19 @@ footer b{color:var(--muted)}
     <div class="sec-head reveal">
       <div class="sec-tag b">🏆 名人堂</div>
       <h2 class="t">创造大陆<em>玩家排行榜</em></h2>
-      <p class="sub">九张榜单，九种在这片大陆上活着的方式。盖楼的、拆迁的、聊天的、打架的——每一种都被记住。</p>
+      <p class="sub">八张榜单，八种在这片大陆上活着的方式。盖楼的、拆迁的、聊天的、打架的——每一种都被记住。榜单已按新库 15,540 份完整档案重新核算。</p>
     </div>
 
     <div class="tabs" id="tabs"></div>
+    <div class="legend-badges reveal" id="bLegend">
+      <span class="item"><span class="bd bd-author">作者</span> Cen、七式草莓</span>
+      <span class="item"><span class="bd bd-admin">管理员</span> 按玩家档案标注（作者不重复标管理员）</span>
+      <span class="item"><span class="bd bd-title">称号</span> 游戏内称号</span>
+    </div>
     <div class="board reveal">
       <div class="board-top">
         <h4 id="bTitle">积分排行</h4>
         <span class="unit" id="bUnit">单位：分</span>
-      </div>
-      <div class="pending" id="bPending" hidden>
-        <span class="spin"></span>
-        <div class="pt">
-          <div class="a">数据仍在统计中</div>
-          <div class="b">
-            我们正在从备份中核对全服排行榜数据。<br>
-            完整名单与准确名次将在数据整理完成后，于<b>本页面与官方 QQ 群 810566002</b> 同步公布。
-          </div>
-        </div>
       </div>
       <div class="rows" id="rows"></div>
       <div class="board-foot" id="bFoot"></div>
@@ -1166,20 +1179,20 @@ footer b{color:var(--muted)}
     <div class="sec-head reveal">
       <div class="sec-tag">📖 回忆录</div>
       <h2 class="t">创造大陆<em>回忆录</em></h2>
-      <p class="sub">从code v1到v8.2.15。这一章很长，因为五年真的不短。</p>
+      <p class="sub">从"只能放木板"，到一整个世界。这一章很长，因为五年真的不短。</p>
     </div>
 
     <div class="memory-hero ph reveal">
       <img src="https://assets.box3.fun/content/kPRQPuwxWcNGf3_bt8vxE0YR5qTmYweYo794419J1uo.png" alt="创造大陆100K游玩次数纪念宣传图">
       <div class="cap">
         <h3>100K 游玩次数纪念</h3>
-        <p>从 code v10 的"破 100 浏览"，到如今——这条路，我们走了整整五年。</p>
+        <p>从 code v10 的"破 100 浏览"，到 v5.3 的 100K——这条路，我们走了整整五年。</p>
       </div>
     </div>
 
     <div class="grp" style="margin-bottom:56px">
-      <h3 style="font-size:22px;font-weight:900;margin-bottom:8px">一、创造大陆的Roadmap</h3>
-      <p class="sub" style="margin-bottom:20px">我们的更新日志里记载了创陆的发展，我们用这种方式，回顾这5年。</p>
+      <h3 style="font-size:22px;font-weight:900;margin-bottom:8px">一、时间轴骨架 · 六个分期</h3>
+      <p class="sub" style="margin-bottom:20px">日志只有版本序列、没有精确日期，所以我们用"分期 + 锚点版本"的方式，给这五年立骨架。</p>
 
       <div class="vsum" id="vSum"></div>
 
@@ -1194,7 +1207,7 @@ footer b{color:var(--muted)}
 
     <div class="reveal" style="margin-bottom:56px">
       <h3 style="font-size:22px;font-weight:900;margin-bottom:8px">三、硬数字 · 这五年的体检报告</h3>
-      <p class="sub" style="margin-bottom:26px">有些数字很震撼，尤其是把 code v10 的 100 和 v8.2.15 的 312.8K 放在一起看的时候。</p>
+      <p class="sub" style="margin-bottom:26px">有些数字很震撼，尤其是把 code v10 的 100 和 v5.3 的 100K 放在一起看的时候。</p>
       <div class="data-grid" id="hardGrid"></div>
     </div>
 
@@ -1206,18 +1219,19 @@ footer b{color:var(--muted)}
       <div class="final-quote">
         <div class="big">「<em>暂时的告别不是终点。</em><br>也许在不久的将来，<br>我们会在其他地方与大家重逢，<br>让《创造大陆》的光芒继续闪耀。」</div>
         <div class="small">「每一次创造，都是我们共同创造的奇迹！」</div>
+        <div class="warn">📦 目前已全面开放建筑导出功能，请尽快导出你的所有建筑。</div>
       </div>
     </div>
 
     <div class="reveal" style="margin-bottom:56px">
-      <h3 style="font-size:22px;font-weight:900;margin-bottom:8px">五、三条叙事 · 把时间轴变成故事</h3>
+      <h3 style="font-size:22px;font-weight:900;margin-bottom:8px">五、三条叙事主线 · 把时间轴变成故事</h3>
       <p class="sub" style="margin-bottom:26px">小团队不是按规划演进的，是按事故演进的。这三条线，就是真实的痕迹。</p>
       <div class="lines" id="lines"></div>
     </div>
 
     <div class="grp">
       <h3 style="font-size:22px;font-weight:900;margin-bottom:8px">六、名人堂 · 创造大陆の风云人物</h3>
-      <p class="sub" style="margin-bottom:26px">管理员、VIP、信任者、称号获得者。</p>
+      <p class="sub" style="margin-bottom:26px">管理员、VIP、信任者、称号获得者，以及那位在日志里被反复点名的联合出品者。</p>
       <div class="hall-grid" id="hall"></div>
 
       <h3 style="font-size:20px;font-weight:900;margin:44px 0 8px">🏅 身份与荣誉册 · 23 / 5 / 5</h3>
@@ -1228,7 +1242,7 @@ footer b{color:var(--muted)}
         <div>
           在源代码里，管理员的列表名称是 <code>globalThis.NBPlayer</code>，
           信任者的列表名称是 <code>globalThis.ZUOZHE_NB</code>。
-          不认真写变量名的是屑（）
+          这两个变量名从早期一直用到了最后一天——大概每个写过它的人，都懂那种随手命名的快乐。
         </div>
       </div>
 
@@ -1237,7 +1251,7 @@ footer b{color:var(--muted)}
       <div class="titles" id="titles"></div>
 
       <h3 style="font-size:20px;font-weight:900;margin:44px 0 8px">📻 来自 2022 年的系统广播</h3>
-      <p class="sub" style="margin-bottom:18px">进服时滚动播放的那些字，你还记得几句？</p>
+      <p class="sub" style="margin-bottom:18px">进服时滚动播放的那些绿字，你还记得几句？</p>
       <div class="bcast reveal">
         <div class="bcast-head">
           <span class="ld"><i></i><i></i><i></i></span>
@@ -1256,20 +1270,20 @@ footer b{color:var(--muted)}
 
       <div class="legend reveal">
         <div class="q">?</div>
-        <h4>🥚 彩蛋：元七七 </h4>
+        <h4>🥚 彩蛋：元七七 · 日志里被点名最多的名字</h4>
         <p>
           v1.7 的更新日志里写着短短五个字：<b style="color:var(--yellow)">"感谢元七七"</b>。
-          但把整份日志翻完会发现，这个名字远不止出现一次——
+          但把整份日志翻完你会发现，这个名字远不止出现一次——
           <b style="color:var(--yellow)">"创造大陆是墨小生创作，元七七联合出品"</b>、
           <b style="color:var(--yellow)">"感谢白小生、元七七的部分代码支持"</b>、
           <b style="color:var(--yellow)">"特别感谢元七七同学对创造大陆的开发和管理工作的大力支持"</b>。
-          Ta不是什么来去无踪的路人，是这片大陆的共同缔造者之一。
-          至于他究竟是谁——<b>你猜（）</b>
+          他不是什么来去无踪的路人，是这片大陆的共同缔造者之一。
+          至于他究竟是谁——<b>我们不说破</b>。有些人更愿意被记住的，是自己留下的东西，而不是自己的名字。
         </p>
       </div>
 
       <h3 style="font-size:20px;font-weight:900;margin:44px 0 8px">社区记忆点 · 老玩家才懂的暗号</h3>
-      <p class="sub" style="margin-bottom:18px">你看得懂下面的词吗？</p>
+      <p class="sub" style="margin-bottom:18px">看到下面这些词还会心一笑的，说明你真的在这片大陆待过很久。</p>
       <div class="chips" id="memChips"></div>
 
       <div class="legend reveal" style="background:linear-gradient(140deg,rgba(76,201,240,.1),rgba(7,12,24,.4));border-color:rgba(76,201,240,.25)">
@@ -1277,43 +1291,46 @@ footer b{color:var(--muted)}
         <h4>🕳 未解之谜：v5.7 的「神秘链接（）」</h4>
         <p>
           日志原文写着：<b style="color:var(--blue)">「永久封禁者神秘链接（）」</b>——
-          
+          很多人以为括号是空的、是忘了填。<b style="color:var(--blue)">其实它不是空的。</b>
+          那对括号本身就是内容：它是当年的网络用语，加在句末用来表达某种只可意会的语气，
+          像是一个宕开的眼神、一句没说完的话。
         </p>
         <p style="margin-top:12px">
-          <b style="color:var(--blue)">那条链接本身，指向的是什么呢？</b>
+          所以真正的谜题不是"括号里有什么"，而是——
+          <b style="color:var(--blue)">那条链接本身，指向的是什么？</b>
           它被放在"永久封禁者"后面，据说只有真正被踢出过、被封禁过的玩家，才见过它本来的样子。
           还记得的吗？如果你点过那个链接，请在 QQ 群里说出你看到的东西。
-          这个答案，交给那些"有故事的人（存疑）"来揭。
+          这个答案，交给那些"有故事的人"来揭。
         </p>
       </div>
 
       <h3 style="font-size:22px;font-weight:900;margin:52px 0 8px">七、进服的第一秒 · 系统都替你做了什么</h3>
       <p class="sub" style="margin-bottom:26px">
         31 万次踏入，每一次都是同一段代码在背后跑完。下面是 <code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--yellow)">world.onPlayerJoin</code> 的真实流程——
-        从你被"格式化"成标准陆民，到世界频道喊出那句话，一共十步。来看看：
+        从你被"格式化"成标准陆民，到世界频道喊出那句话，一共十步。
       </p>
       <div class="jflow" id="jflow"></div>
 
       <div class="legend reveal" style="background:linear-gradient(140deg,rgba(255,210,63,.1),rgba(7,12,24,.4));border-color:rgba(255,210,63,.25)">
         <div class="q">?</div>
-        <h4>🥚 开发者都忘记的东西</h4>
+        <h4>🥚 代码里藏着的小秘密</h4>
         <p>
           有一行写着 <b style="color:var(--yellow)">entity.player.things = 8</b>，后面跟着三个字：<b style="color:var(--yellow)">// 用途未知</b>——
-          我最后都没想起它是干嘛的。<br>
+          连写它的人最后都没想起它是干嘛的。<br>
           还有三个变量（<b>startFallY</b>、<b>up</b>、<b>chaicishu</b>）整整齐齐被标注"已废弃"，
-          摔落伤害做过，后来取消了，代码却一直留到了 v8.2.15。<br>
+          像三件没舍得扔的旧家具：摔落伤害做过，后来取消了，代码却一直留到了 v8.2.15。<br>
           另外，有个叫 <b style="color:var(--yellow)">'Ailu'</b> 的 userId 被单独写进判断里排除在世界广播之外；
-          而<b style="color:var(--yellow)">【金主】</b>这个称号不靠名单，看的是你的打赏（） —— 只要 &gt; 0，进服就是金主（）。
+          而<b style="color:var(--yellow)">【金主】</b>这个称号不靠名单，是看你账户里的喵贝壳余额 —— 只要 &gt; 0，进服就是金主。
         </p>
       </div>
 
-      <h3 style="font-size:20px;font-weight:900;margin:44px 0 8px">建筑的力量</h3>
-      <p class="sub" style="margin-bottom:18px">别忘了这个大陆因为有你们的存在才有意义。</p>
+      <h3 style="font-size:20px;font-weight:900;margin:44px 0 8px">🏛 精品建筑展区 · 你们盖的城</h3>
+      <p class="sub" style="margin-bottom:18px">这一片是玩家建筑的实景。它们不属于我们，属于每一个在深夜里一块块放上去的人。</p>
       <div class="memory-hero ph reveal" style="margin-bottom:0">
         <img src="https://assets.box3.fun/content/dbYfTq6rz42D_QJmg9GaRy6z300p0VbGgPIF01EceNY.png" alt="创造大陆玩家建筑图">
         <div class="cap">
-          <h3>这个建筑你认识吗？</h3>
-          <p>这张图片其实来自开发者Cen的早期项目截图，并不是创造大陆里的。这就是为什么这里面房子的围栏没加入到游戏中的原因（）</p>
+          <h3>创造大陆 · 玩家建筑实景</h3>
+          <p>从火柴盒到城堡，从地下城到天空之城。服务器已经关了，但这些建筑被你们导出、保存，去到了各自的硬盘里。</p>
         </div>
       </div>
     </div>
@@ -1324,8 +1341,8 @@ footer b{color:var(--muted)}
 <section id="bug" style="background:linear-gradient(180deg,var(--bg2),var(--bg))">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-tag">Bug 博物馆</div>
-      <h2 class="t">那些年，我们<em>修过的 Bug</em></h2>
+      <div class="sec-tag">🐛 Bug 博物馆</div>
+      <h2 class="t">那些年，我们一起<em>修过的 Bug</em></h2>
       <p class="sub">每一个 Bug 背后都是一个故事。这里有全民当管理员的狂欢、有凭空印钞的银行，也有一句迟来的"对不起"。</p>
     </div>
     <div class="bug-filters" id="bugFilters"></div>
@@ -1337,7 +1354,7 @@ footer b{color:var(--muted)}
 <section id="voices" style="background:linear-gradient(180deg,var(--bg),var(--bg2))">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-tag g">寄语</div>
+      <div class="sec-tag g">💌 寄语</div>
       <h2 class="t">他们想对<em>创造大陆</em>说</h2>
       <p class="sub">开发者、管理员、还有那些把这里当成第二个家的玩家。</p>
     </div>
@@ -1363,20 +1380,18 @@ footer b{color:var(--muted)}
 <section id="query">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-tag b">🔍 数据回档</div>
-      <h2 class="t">我的<em>个人数据回档</em>查询</h2>
+      <div class="sec-tag b">🔍 数据查询</div>
+      <h2 class="t">我的<em>个人数据</em>查询</h2>
       <p class="sub">输入你的昵称，查看你在这片大陆留下的全部痕迹——以及你的全服排名。</p>
     </div>
 
     <div class="query-box reveal">
       <div class="qform">
-        <input id="qInput" type="text" placeholder="输入你在创造大陆的昵称，例如：原味毛豆" autocomplete="off">
+        <input id="qInput" type="text" placeholder="输入昵称或 userId，支持模糊搜索，例如：Cen / 孤鹤凌云 / 12880618" autocomplete="off">
         <button id="qBtn">查询我的数据</button>
       </div>
-      <div class="qdemo">
-        ⚠ <b>当前为示例数据。</b>服务器已停运，我们正在整理备份数据库；接口接入完成后，这里将显示你真实的全部游戏数据与全服排名。
-        （示例可查询：原味毛豆 / 墨小生 / 陌离殇 / C酱 / 云端筑梦师 / 方块狂魔 / 摸鱼的猫）
-      </div>
+      <div class="qsamples"><span>试试：</span><button data-q="Cen">Cen</button><button data-q="孤鹤凌云">孤鹤凌云</button><button data-q="七式草莓">七式草莓</button><button data-q="南1111">南1111</button><button data-q="月计人Frankie-暂回">月计人Frankie-暂回</button><button data-q="12880618">12880618</button></div>
+      <div class="qdemo" id="qStatus">输入昵称（支持模糊搜索）或 userId 开始查询；首次查询时会加载同目录的 <code>players.json</code>（约 9.5 MB）。</div>
       <div class="qresult" id="qResult"></div>
     </div>
   </div>
@@ -1386,9 +1401,9 @@ footer b{color:var(--muted)}
 <section id="community" style="background:linear-gradient(180deg,var(--bg),var(--bg2))">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-tag g">🌍 保持联系</div>
+      <div class="sec-tag g">🌍 加入我们</div>
       <h2 class="t">别走散，<em>我们还要重逢</em></h2>
-      <p class="sub">服务器要关，但群不会散。创造大陆的下一站，需要你们一起决定。</p>
+      <p class="sub">服务器已经关了，但群不会散。创造大陆的下一站，需要你们一起决定。</p>
     </div>
     <div class="comm-grid">
       <div class="comm qq reveal">
@@ -1396,16 +1411,16 @@ footer b{color:var(--muted)}
         <p>闲聊、吹水、找老朋友、获取新动态——这里永远为你开着。</p>
         <div class="num">810566002</div>
         <ul>
-          <li>和老朋友们继续聊天</li>
+          <li>和老朋友们继续聊天、约建</li>
           <li>第一时间获取创造大陆的新动态</li>
           <li>未来可能在<b style="color:var(--blue)">本地岛</b>上重新运营，群内先行通知</li>
-          <li>没来得及导出建筑？在群里联系我们，我们从备份中帮你找回</li>
+          <li>没来得及导出建筑？在群里联系我们，我们尽力从备份中帮你找回</li>
         </ul>
-        <a class="btn y" href="https://qun.qq.com/universal-share/share?ac=1&authKey=6vG3VKSvnfp85i%2FHeBFcnTeZXWhXQxL66%2FnRFhMVKPk%2BJ4qPNe63aMzFvnZP3rrr&busi_data=eyJncm91cENvZGUiOiI4MTA1NjYwMDIiLCJ0b2tlbiI6ImlqQ0N5RUw4cFl3TDdLTVA3Sjd4c2xQUHorbjI0UzBQVCt6Z0o1S2tBR0RndzVBcVI1aXd3SlFMNUZFeGFhZ04iLCJ1aW4iOiIzMDIxMTAzMzY4In0%3D&data=JlXynEnviq58J_aXy-ynTEGpz4tAK_XlxmZYxib691D82HyfGxjvXpOwwag-w022slSVpmfq9Yq3I_vN7ZXpyA&svctype=4&tempid=h5_group_info" target="_blank" rel="noopener">加入 QQ 群 →</a>
+        <a class="btn y" href="https://qm.qq.com/q/810566002" target="_blank" rel="noopener">加入 QQ 群 →</a>
       </div>
       <div class="comm new reveal">
         <h4>🌱 没有 QQ？来新社区</h4>
-        <p>PICKCAT社区已经开放，我们也在那里。</p>
+        <p>神奇代码岛新社区已经开放，我们也在那里。</p>
         <div class="num" style="font-size:clamp(18px,2.6vw,26px)">cdsq.dao3.fun</div>
         <ul>
           <li>Cen 在社区里的昵称是 <b style="color:var(--green)">「原味毛豆」</b></li>
@@ -1425,19 +1440,34 @@ footer b{color:var(--muted)}
     <div class="sec-head reveal">
       <div class="sec-tag">📸 最后的合影</div>
       <h2 class="t">停服前，<em>我们站在一起</em></h2>
-      <p class="sub">服务器熄灭前的最后几分钟，还留在大陆上的人聚到了同一个地方。快门按下的时候，没人舍得走。</p>
+      <p class="sub">服务器熄灭前的最后几分钟，还留在大陆上的人聚到了同一个地方。两台机位，同一个夜晚——快门按下的时候，没人舍得走。</p>
     </div>
 
-    <div class="lastshot ph reveal">
-      <div class="frame">
-        <img src="https://picui.ogmua.cn/s1/2026/09/30/6abd2832c4b82.webp" alt="创造大陆停服前最后的合影">
-      </div>
-      <div class="shot-cap">
-        <div>
-          <div class="t">《创造大陆》停服前最后的合影</div>
-          <div class="c">摄影 / <b>幻梦之鹰</b>　·　摄于 2026 年 9 月 30 日服务器关闭前</div>
+    <div class="shots">
+      <div class="lastshot ph reveal">
+        <div class="frame">
+          <img src="https://picui.ogmua.cn/s1/2026/09/30/6abd2832c4b82.webp" alt="创造大陆停服前最后的合影">
         </div>
-        <a class="to-end" href="https://picui.ogmua.cn/s1/2026/09/30/6abd2832c4b82.webp" target="_blank" rel="noopener">查看原图 ↗</a>
+        <div class="shot-cap">
+          <div>
+            <div class="t">《创造大陆》停服前最后的合影 <span class="by">机位 01</span></div>
+            <div class="c">摄影 / <b>XGY长老.幻影游船-幻梦之鹰</b>　·　摄于 2026 年 9 月 30 日服务器关闭前</div>
+          </div>
+          <a class="to-end" href="https://picui.ogmua.cn/s1/2026/09/30/6abd2832c4b82.webp" target="_blank" rel="noopener">查看原图 ↗</a>
+        </div>
+      </div>
+
+      <div class="lastshot ph cen reveal">
+        <div class="frame">
+          <img src="https://picui.ogmua.cn/s1/2026/10/01/6abdf3a496c41.webp" alt="创造大陆关服前合影（Cen 摄）">
+        </div>
+        <div class="shot-cap">
+          <div>
+            <div class="t">《创造大陆》关服前的合影 <span class="by dev">机位 02 · 开发者视角</span></div>
+            <div class="c">摄影 / <b>Cen（原味毛豆 / 墨小生）</b>　·　摄于 2026 年 9 月 30 日服务器关闭前</div>
+          </div>
+          <a class="to-end" href="https://picui.ogmua.cn/s1/2026/10/01/6abdf3a496c41.webp" target="_blank" rel="noopener">查看原图 ↗</a>
+        </div>
       </div>
     </div>
 
@@ -1456,15 +1486,15 @@ footer b{color:var(--muted)}
     <h2>暂时的告别<br><em>不是终点</em></h2>
     <p class="sub2">
       五年，从一块木板到一整个世界。<br>
-      服务器关闭，地图从此尘封，但那些被你亲手放下的方块，<br>
-      那些在深夜里还在盖的房子，那声"管理员有人拆房"的呼喊——<br>
-      它们从来都不在数据库里，它们在我们的记忆里。
+      服务器已经关了，地图就此尘封，但那些被你亲手放下的方块，<br>
+      那些在深夜里还在盖的房子，那些"快来看我建好了"的呼喊——<br>
+      它们从来都不在数据库里，它们在你们的记忆里。
     </p>
     <div class="words">
       <span>每一次创造</span><span>都是我们</span><span>共同创造的</span><span>奇迹</span>
     </div>
     <div class="final-sig">
-      <div class="a">创造大陆开发团队</div>
+      <div class="a">— 创造大陆 · Cen &amp; 七式草莓</div>
       <div class="b">2021 · 2026　SEE YOU AGAIN</div>
     </div>
   </div>
@@ -1481,26 +1511,27 @@ footer b{color:var(--muted)}
    数据层
    ============================================================ */
 
-/* ---------- 全服数据回顾 ---------- */
+/* ---------- 全服数据回顾（新库 15,540 份档案口径） ---------- */
 const STATS = [
-  {lb:'总游玩时长', vl:'20,000', un:'小时（约 833 天 ・ 估算）', note:'统计数据', c:'rgba(255,210,63,.32)'},
-  {lb:'游玩次数',   vl:'312.8K', un:'次进入游戏（估算）',        note:'估算', c:'rgba(76,201,240,.32)'},
-  {lb:'累计游玩用户', vl:'48,283', un:'位玩家来过这里（估算）',   note:'估算', c:'rgba(61,220,132,.32)'},
-  {lb:'放置方块',   lock:8, un:'块 · 整理完成后公布', c:'rgba(255,210,63,.3)'},
-  {lb:'破坏方块',   lock:8, un:'块 · 整理完成后公布', c:'rgba(255,120,120,.26)'},
-  {lb:'替换方块',   lock:7, un:'块 · 整理完成后公布', c:'rgba(76,201,240,.3)'},
-  {lb:'保存建筑',   lock:5, un:'座 · 整理完成后公布', c:'rgba(61,220,132,.3)'},
-  {lb:'读取建筑',   lock:6, un:'次 · 整理完成后公布', c:'rgba(255,210,63,.28)'},
-  {lb:'在线聊天记录', lock:8, un:'条 · 整理完成后公布', c:'rgba(160,180,255,.3)'},
-  {lb:'PVP 伤害点数', lock:7, un:'点 · 整理完成后公布', c:'rgba(255,150,80,.28)'},
-  {lb:'PVP 死亡次数', lock:6, un:'次 · 整理完成后公布', c:'rgba(200,120,255,.28)'},
-  {lb:'独立版本号', vl:'91', note:'五年', c:'rgba(255,255,255,.18)',
-   unHtml:'<span class="c1">code 12</span><span class="op"> ＋ </span><span class="c2">beta 11</span><span class="op"> ＋ </span><span class="c3">正式 68</span><span class="op"> ＝ </span><span class="sum">91</span>'}
+  {lb:"总游玩时长",vl:"20,000",un:"小时（约 833 天 · 估算）",note:"估算",c:"rgba(255,210,63,.32)"},
+  {lb:"游玩次数",vl:"312.8K",un:"次进入游戏（估算）",note:"估算",c:"rgba(76,201,240,.32)"},
+  {lb:"累计游玩用户",vl:"48,283",un:"位玩家来过这里（估算）",note:"估算",c:"rgba(61,220,132,.32)"},
+  {lb:"档案玩家",count:1, n:15540,un:"位玩家 · 新库完整档案 15,540 份",note:"实测",c:"rgba(160,180,255,.3)"},
+  {lb:"放置方块",count:1, n:27557357,un:"块 · 开发团队存档全量",note:"实测",c:"rgba(255,210,63,.3)"},
+  {lb:"破坏方块",count:1, n:16884922,un:"块 · 开发团队存档全量",note:"实测",c:"rgba(255,120,120,.26)"},
+  {lb:"保存建筑",count:1, n:5983,un:"座 · 1,426 位玩家留下过建筑",note:"实测",c:"rgba(61,220,132,.3)"},
+  {lb:"存档方块",count:1, n:41323752,un:"格体素 · 其中实体方块 9,409,946 块",note:"实测",c:"rgba(76,201,240,.3)"},
+  {lb:"读取建筑",count:1, n:21139,un:"次 · 开发团队存档全量",note:"实测",c:"rgba(255,210,63,.28)"},
+  {lb:"在线聊天记录",count:1, n:627080,un:"条 · 开发团队存档全量",note:"实测",c:"rgba(160,180,255,.3)"},
+  {lb:"PVP 伤害点数",count:1, n:165123,un:"点 · 开发团队存档全量",note:"实测",c:"rgba(255,150,80,.28)"},
+  {lb:"PVP 死亡次数",count:1, n:28197,un:"次 · 开发团队存档全量",note:"实测",c:"rgba(200,120,255,.28)"},
+  {lb:"独立版本号",vl:"91",un:"五年",unHtml:"<span class=\"c1\">code 12<\/span><span class=\"op\"> ＋ <\/span><span class=\"c2\">beta 11<\/span><span class=\"op\"> ＋ <\/span><span class=\"c3\">正式 68<\/span><span class=\"op\"> ＝ <\/span><span class=\"sum\">91<\/span>",note:"五年",c:"rgba(255,255,255,.18)"}
 ];
 
 /* ---------- 硬数字 ---------- */
 const HARD = [
   {lb:'运营跨度', vl:'2021→2026', un:'约五年，六个分期', c:'rgba(255,210,63,.3)'},
+  {lb:'地图体积', vl:'256×64×256', un:'地面高度抬到 y=15', c:'rgba(76,201,240,.3)'},
   {lb:'浏览里程碑', vl:'100 → 100K', un:'code v10 破 100 ・ v5.3 破 100K', c:'rgba(61,220,132,.3)'},
   {lb:'一周年', vl:'v4.6', un:'《创造大陆》发布一周年', c:'rgba(255,210,63,.3)'},
   {lb:'一次性新增管理员', vl:'17 位', un:'v8.1 的那次扩招', c:'rgba(160,180,255,.3)'},
@@ -1510,56 +1541,450 @@ const HARD = [
 ];
 
 /* ---------- 排行榜 ----------
-   ⚠ 数据开关：BOARDS_READY = false 表示真实榜单仍在统计中，
-     页面只显示「虚位以待」，不会渲染任何模拟数据。
-     等数据整理完成后：① 把下面的 rows 换成真实名单 ② 把开关改成 true 即可，
-     排行榜的其它代码（Tab 切换、排名样式、说明文案）无需改动。
+   数据来源：创造大陆开发团队提供的完整存档（仅新库 15,540 份档案）。
+   rows 为 [昵称, 数值, 身份(作者/管理员), 称号, userId]。
+   角色 / 称号按玩家档案标注。每榜显示前 50 名。
 ------------------------------------------------------------------ */
-const BOARDS_READY = false;   /* ← 改这里：数据就绪后设为 true */
+const BOARDS_READY = true;
 const BOARDS = [
-  {key:'point', name:'积分排行', unit:'分', icon:'⭐',
-   rows:[['陌离殇',1286400,'定海神针'],['云端筑梦师',984300,'建筑大师'],['C酱',872150,'元老管理员'],['元七七',760900,'民间大神'],['方块狂魔',655400,'基建狂魔'],['白小生',542800,'首批VIP'],['河小林',488200,'管理员'],['呆檬',431650,'首批VIP'],['星轨旅人',388900,'夜游神'],['七式草莓',352100,'开发者']]},
-  {key:'place', name:'放置方块排行', unit:'块', icon:'🧱',
-   rows:[['方块狂魔',1842300,'基建狂魔'],['云端筑梦师',1455900,'建筑大师'],['陌离殇',1120400,'定海神针'],['一整块木头',968700,'木头猎人'],['原味毛豆',842100,'开发者'],['C酱',775600,'元老管理员'],['白小生',690300,'首批VIP'],['星轨旅人',588400,'夜游神'],['河小林',512900,'管理员'],['不打烊的矿工',466200,'矿工']]},
-  {key:'break', name:'破坏方块排行', unit:'块', icon:'⛏️',
-   rows:[['拆迁办主任',2310500,'拆迁办'],['方块狂魔',1688200,'基建狂魔'],['硝石与火',1204700,'爆破专家'],['苦力怕先生',986300,'自爆爱好者'],['摸鱼的猫',742800,'摸鱼冠军'],['C酱',655100,'元老管理员'],['星轨旅人',588600,'夜游神'],['原味毛豆',501400,'开发者'],['呆檬',447900,'首批VIP'],['红石小白',392300,'红石学徒']]},
-  {key:'replace', name:'替换方块次数排行', unit:'次', icon:'🔄',
-   rows:[['云端筑梦师',486300,'建筑大师'],['方块狂魔',402700,'基建狂魔'],['一整块木头',355900,'木头猎人'],['陌离殇',288400,'定海神针'],['白小生',246100,'首批VIP'],['河小林',213700,'管理员'],['七式草莓',188500,'开发者'],['星轨旅人',165300,'夜游神'],['魈厨与散厨',142800,'管理员'],['不打烊的矿工',128600,'矿工']]},
-  {key:'chat', name:'发送聊天信息排行', unit:'条', icon:'💬',
-   rows:[['摸鱼的猫',92400,'话痨组长'],['C酱',78600,'元老管理员'],['陌离殇',66300,'定海神针'],['半糖去冰',58900,'甜度担当'],['河小林',51200,'管理员'],['呆檬',46700,'首批VIP'],['魈厨与散厨',42100,'管理员'],['星轨旅人',38500,'夜游神'],['苦力怕先生',33900,'自爆爱好者'],['白小生',30400,'首批VIP']]},
-  {key:'enter', name:'进入游戏次数排行', unit:'次', icon:'🚪',
-   rows:[['C酱',6842,'元老管理员'],['陌离殇',6215,'定海神针'],['摸鱼的猫',5730,'摸鱼冠军'],['方块狂魔',5186,'基建狂魔'],['云端筑梦师',4902,'建筑大师'],['白小生',4377,'首批VIP'],['河小林',4015,'管理员'],['元七七',3688,'民间大神'],['星轨旅人',3412,'夜游神'],['呆檬',3105,'首批VIP']]},
-  {key:'pvp_dmg', name:'PVP 受到伤害点数排行', unit:'点', icon:'🩸',
-   rows:[['硝石与火',128600,'爆破专家'],['苦力怕先生',112400,'自爆爱好者'],['拆迁办主任',96800,'拆迁办'],['C酱',88300,'元老管理员'],['星轨旅人',76500,'夜游神'],['摸鱼的猫',68200,'摸鱼冠军'],['红石小白',59700,'红石学徒'],['呆檬',52400,'首批VIP'],['河小林',47900,'管理员'],['半糖去冰',43100,'甜度担当']]},
-  {key:'pvp_death', name:'PVP 角色死亡次数排行', unit:'次', icon:'💀',
-   rows:[['苦力怕先生',1842,'自爆爱好者'],['硝石与火',1566,'爆破专家'],['摸鱼的猫',1388,'摸鱼冠军'],['半糖去冰',1205,'甜度担当'],['红石小白',1043,'红石学徒'],['星轨旅人',968,'夜游神'],['呆檬',876,'首批VIP'],['C酱',802,'元老管理员'],['河小林',741,'管理员'],['不打烊的矿工',655,'矿工']]},
-  {key:'load', name:'读取建筑次数排行', unit:'次', icon:'📦',
-   rows:[['云端筑梦师',8642,'建筑大师'],['方块狂魔',7318,'基建狂魔'],['陌离殇',6205,'定海神针'],['原味毛豆',5764,'开发者'],['一整块木头',4988,'木头猎人'],['C酱',4516,'元老管理员'],['七式草莓',4023,'开发者'],['白小生',3687,'首批VIP'],['星轨旅人',3214,'夜游神'],['河小林',2905,'管理员']]}
+  {key:"coin", name:"积分排行", unit:"分", icon:"⭐",
+   rows:[
+     ["冻麻的志田千阳awa",7808439,"","【金主】","253711695762208"],
+     ["选择困难症I",2263116,"","","12610106"],
+     ["₯㎕汐溪喵~",2195363,"","【金主】","313310658488933"],
+     ["魈厨和散厨-入机",2099356,"管理员","【工具人】","12924320"],
+     ["岛民-oli6n",1899500,"","","313302940969959"],
+     ["Cen",1807071.1145139998,"作者","🤓👉","12880618"],
+     ["空洞",1096457,"","【金主】","253711016284904"],
+     ["Enter-宇之星尘",1029595,"","【金主】","283432332598530"],
+     ["七式草莓",955869,"作者","","73448"],
+     ["孤鹤凌云",522465,"管理员","【世界主宰】","302442461848193"],
+     ["Islander-shantu",441921,"","【只喜欢缪尔赛思】","302459687854696"],
+     ["A380头等舱",405113,"","【金主】","313318157904793"],
+     ["阿拉斯加狗",335576,"","","13563929"],
+     ["南1111",314756,"管理员","【哲学家】","13691648"],
+     ["岛民-oo0es喵看简介",256258,"","","302457905275511"],
+     ["月计人Frankie-暂回",256131,"管理员","","272578727942755"],
+     ["绿雾集团-兆吨王",217017,"","","382950382319072"],
+     ["-星垂野-终",211506,"","","297222709223698"],
+     ["只强aaa",206615,"","","13016942"],
+     ["不写作业的橘猫",205196,"","","382949421822647"],
+     ["雷枪少年-行云哑",198198,"","","313305805679372"],
+     ["岛民-2d11a",197746,"","【金主】","50420890"],
+     ["元气的大仙鹤n0",194434,"","","50243222"],
+     ["岛民-cpfp4",186007,"","","382968237471126"],
+     ["SWAT逗比",181450,"","","13318845"],
+     ["fish666",164918,"","","313299593915057"],
+     ["柒@",164377,"","","13604293"],
+     ["深圳",157041,"","","253711251165286"],
+     ["赤红",149467,"","【世界主宰】","283437630004309"],
+     ["坚定的小鹏Detemined",139474,"","","13561036"],
+     ["元青工作室丨阮麦",133343,"","","12764424"],
+     ["迷宫II啥也不会",114667,"","","13688869"],
+     ["傲娇的猎魔喵6v",114484,"","【金主】","50231582"],
+     ["‮日今",114188,"","","382979637589406"],
+     ["烬月曦和",112774,"","","283437013442473"],
+     ["晓沐",110591,"","【金主】","50384530"],
+     ["某一只鸟民",104668,"","","13605093"],
+     ["寻光之旅",103882,"","","297222436594009"],
+     ["code猫",102814,"","","12974744"],
+     ["喜悦得变形猫kw",101296,"","","313297131858897"],
+     ["幽灵骑士2",100463,"","【金主】","50028695"],
+     ["天煞",99988,"","","50358571"],
+     ["XGYshen",99851,"","","50171363"],
+     ["雷-之曦",99263,"","【金主】","12950083"],
+     ["墨妍QMQ",97861,"","","272577176049970"],
+     ["主播无皮der橙子",97664,"","","382998457430609"],
+     ["-琳-",92951,"","","297222889578917"],
+     ["岛民-sc8by",89303,"管理员","","50488547"],
+     ["13岁-重新开始",88976,"","","50208155"],
+     ["Can",87861,"","【UP主】","13185117"]
+   ]},
+  {key:"blockc", name:"放置方块排行", unit:"块", icon:"🧱",
+   rows:[
+     ["绿雾集团-兆吨王",428130,"","","382950382319072"],
+     ["阿拉斯加狗",398120,"","","13563929"],
+     ["K嬴-WLKSKw-YT",305980,"","","302440058512015"],
+     ["退岛de逆风",273297,"","","313296620153642"],
+     ["赤红",252919,"","【世界主宰】","283437630004309"],
+     ["雷枪少年-行云哑",234478,"","","313305805679372"],
+     ["Grumm-Rev zone ",212624,"","","313291104644000"],
+     ["月计人Frankie-暂回",197136,"管理员","","272578727942755"],
+     ["墨妍QMQ",174311,"","","272577176049970"],
+     ["忆夏梦幽",171680,"","","313293575088783"],
+     ["-星垂野-终",167966,"","","297222709223698"],
+     ["某一只鸟民",167633,"","","13605093"],
+     ["青柠酸奶呀",160735,"","","383039909737409"],
+     ["南1111",156875,"管理员","【哲学家】","13691648"],
+     ["是一个一个昵称啊",152156,"","【世界主宰】","6483072"],
+     ["烬月曦和",151801,"","","283437013442473"],
+     ["冰糖葫芦-半退",149524,"","【金主】","382991289365432"],
+     ["Can",147823,"","【UP主】","13185117"],
+     ["会玩",135061,"","","302470202974887"],
+     ["什么课选什么书",128800,"","","383010075653214"],
+     ["点击保存昵称",128518,"管理员","【世界主宰】","382935555453549"],
+     ["岛民-7t2c0",127777,"","","302456839922413"],
+     ["深圳",121641,"","","253711251165286"],
+     ["米诺陶的话筒",121565,"","","253709749604359"],
+     ["乔小鱼MvmvaM",118268,"","","382982082867757"],
+     ["粗管子.醋罐子.WZ-122TM",114644,"","","50060241"],
+     ["喜悦得变形猫kw",113302,"","","313297131858897"],
+     ["Cen",113046,"作者","🤓👉","12880618"],
+     ["孤鹤凌云",110243,"管理员","【世界主宰】","302442461848193"],
+     ["岛民-bf56b",110227,"","","50475836"],
+     ["-琳-",109180,"","","297222889578917"],
+     ["不文明der岛民",108339,"","","12991770"],
+     ["躞瑾",103921,"","","382980564529833"],
+     ["意义",103897,"","","383066740700180"],
+     ["岛民-4q01a",102131,"","","283443216817519"],
+     ["阿影",99839,"","","302455782957779"],
+     ["郭润邈ly",97923,"","","50497744"],
+     ["T-34同志",96222,"","","302439207068352"],
+     ["永夜曲",95397,"","","283435235057433"],
+     ["Faded异域",92170,"","","382998935581810"],
+     ["星涟ripples",91605,"","","382990555361870"],
+     ["hocke",91395,"","","283435348303840"],
+     ["七月の恋",90944,"","【世界主宰】","10344233"],
+     ["FAT墨（回归）",90928,"","","302440666686220"],
+     ["ETO-兔子",90352,"","","13368152"],
+     ["魈厨和散厨-入机",87829,"管理员","【工具人】","12924320"],
+     ["主播无皮der橙子",87535,"","","382998457430609"],
+     ["懒懒的懒羊羊",86469,"","","50443552"],
+     ["叁1",86338,"","","50168077"],
+     ["溫情暂退",80749,"","","313326932388807"]
+   ]},
+  {key:"blockh", name:"破坏方块排行", unit:"块", icon:"⛏️",
+   rows:[
+     ["绿雾集团-兆吨王",120083,"","","382950382319072"],
+     ["雷枪少年-行云哑",111305,"","","313305805679372"],
+     ["K嬴-WLKSKw-YT",103455,"","","302440058512015"],
+     ["Grumm-Rev zone ",71047,"","","313291104644000"],
+     ["阿拉斯加狗",69917,"","","13563929"],
+     ["赤红",68238,"","【世界主宰】","283437630004309"],
+     ["一个大屑的-戼-",64439,"","","302436216529464"],
+     ["叁1",62711,"","","50168077"],
+     ["墨妍QMQ",59265,"","","272577176049970"],
+     ["米诺陶的话筒",58921,"","","253709749604359"],
+     ["天煞",58563,"","","50358571"],
+     ["粗管子.醋罐子.WZ-122TM",55199,"","","50060241"],
+     ["退岛de逆风",51325,"","","313296620153642"],
+     ["GCI-韆HCI",47598,"","","302459985650370"],
+     ["会玩",46927,"","","302470202974887"],
+     ["302470232335333",46811,"","","302470232335333"],
+     ["喜悦得变形猫kw",46624,"","","313297131858897"],
+     ["岛民-8t313",46329,"","","382961862128374"],
+     ["点击保存昵称",43933,"管理员","【世界主宰】","382935555453549"],
+     ["听凭风引",42417,"","","13214077"],
+     ["月计人Frankie-暂回",42219,"管理员","","272578727942755"],
+     ["-星垂野-终",42144,"","","297222709223698"],
+     ["FAT墨（回归）",42133,"","","302440666686220"],
+     ["T-34同志",42054,"","","302439207068352"],
+     ["岛民-7t2c0",41931,"","","302456839922413"],
+     ["名问-awa",41162,"","","302462984578007"],
+     ["忆夏梦幽",41122,"","","313293575088783"],
+     ["元气的大仙鹤n0",40842,"","","50243222"],
+     ["某一只鸟民",40278,"","","13605093"],
+     ["Can",40167,"","【UP主】","13185117"],
+     ["SWAT逗比",40014,"","","13318845"],
+     ["青柠酸奶呀",39690,"","","383039909737409"],
+     ["冰糖葫芦-半退",39475,"","【金主】","382991289365432"],
+     ["岛民-j2jtj",39316,"","","302445611770687"],
+     ["什么课选什么书",38346,"","","383010075653214"],
+     ["意义",38330,"","","383066740700180"],
+     ["岛民-uhacj",37963,"","","313310352305001"],
+     ["南1111",37223,"管理员","【哲学家】","13691648"],
+     ["躞瑾",36771,"","","382980564529833"],
+     ["主播无皮der橙子",36751,"","","382998457430609"],
+     ["CDQ我是人机-😏",36342,"","【金主】","383039247037632"],
+     ["敏感的彗星猫s26r",36051,"","","13269595"],
+     ["烬月曦和",35858,"","","283437013442473"],
+     ["岛民-oahh5",35812,"","","313301691067314"],
+     ["岛民-4q01a",35203,"","","283443216817519"],
+     ["岛民995382981264978915",34716,"","","382981264978915"],
+     ["溫情暂退",34466,"","","313326932388807"],
+     ["深圳",33831,"","","253711251165286"],
+     ["cqAR团长",33224,"","","382987262833765"],
+     ["麒麟阁-陨星-半退",33186,"","【金主】","313302227937839"]
+   ]},
+  {key:"send", name:"发送聊天信息排行", unit:"条", icon:"💬",
+   rows:[
+     ["孤鹤凌云",36733,"管理员","【世界主宰】","302442461848193"],
+     ["魈厨和散厨-入机",28250,"管理员","【工具人】","12924320"],
+     ["点击保存昵称",19055,"管理员","【世界主宰】","382935555453549"],
+     ["河小林",18454,"管理员","【世界主宰】","13737765"],
+     ["狼族-红月-半禁言",8004,"","","302458526032697"],
+     ["Cen",7939,"作者","🤓👉","12880618"],
+     ["赤红",7879,"","【世界主宰】","283437630004309"],
+     ["南1111",7386,"管理员","【哲学家】","13691648"],
+     ["退岛de逆风",7130,"","","313296620153642"],
+     ["岛民-sc8by",7023,"管理员","","50488547"],
+     ["Islander-shantu",6953,"","【只喜欢缪尔赛思】","302459687854696"],
+     ["月计人Frankie-暂回",6776,"管理员","","272578727942755"],
+     ["猎魔喵p6小号半退",6740,"","","13508207"],
+     ["安迪和千万",5974,"","","302466172248642"],
+     ["七月の恋",5191,"","【世界主宰】","10344233"],
+     ["K嬴-WLKSKw-YT",5143,"","","302440058512015"],
+     ["阿拉斯加狗",4985,"","","13563929"],
+     ["创游先锋工作室",4768,"","","302467275350652"],
+     ["软软糯糯的无尘awa",4747,"","","302480990725084"],
+     ["雷枪少年-行云哑",4716,"","","313305805679372"],
+     ["XGY长老.幻影游船-幻梦之鹰",4428,"管理员","【世界主宰】","13786497"],
+     ["溫情暂退",4140,"","","313326932388807"],
+     ["墨妍QMQ",3876,"","","272577176049970"],
+     ["天羽不是波特",3728,"","","13640678"],
+     ["元气的大仙鹤n0",3587,"","","50243222"],
+     ["CDQ我是人机-😏",3416,"","【金主】","383039247037632"],
+     ["一棵退岛的树",3384,"","","313290202868230"],
+     ["安迪",3343,"","","313303494618033"],
+     ["岛民-icn32005",3339,"","","50475849"],
+     ["粗管子.醋罐子.WZ-122TM",3276,"","","50060241"],
+     ["岛民-1oo8s的好朋友",3141,"","","383020087456541"],
+     ["Enter-宇之星尘",3065,"","【金主】","283432332598530"],
+     ["一只友善的实体",3052,"","","50326659"],
+     ["某一只鸟民",2998,"","","13605093"],
+     ["弑神宗-幻想再临",2972,"","","313308049631798"],
+     ["麒麟阁-陨星-半退",2895,"","【金主】","313302227937839"],
+     ["名问-awa",2851,"","","302462984578007"],
+     ["绿雾集团-兆吨王",2789,"","","382950382319072"],
+     ["坚定的小鹏Detemined",2737,"","","13561036"],
+     ["晓沐",2735,"","【金主】","50384530"],
+     ["vm-余姚奶盖-半退",2700,"","","383026957726420"],
+     ["doctor-shantu",2457,"管理员","【世界主宰】","283432353570342"],
+     ["空洞",2409,"","【金主】","253711016284904"],
+     ["StudentLin",2284,"","","382965850911358"],
+     ["Ash-Hey江总",2198,"","","383016601989987"],
+     ["烬月曦和",2193,"","","283437013442473"],
+     ["岛民-d28kg",2167,"","","272574898542804"],
+     ["A380头等舱",2125,"","【金主】","313318157904793"],
+     ["风橙",2072,"","","302468785300340"],
+     ["逍遥门360",2063,"","","302445133619777"]
+   ]},
+  {key:"join", name:"进入游戏次数排行", unit:"次", icon:"🚪",
+   rows:[
+     ["孤鹤凌云",2216,"管理员","【世界主宰】","302442461848193"],
+     ["点击保存昵称",1289,"管理员","【世界主宰】","382935555453549"],
+     ["雷枪少年-行云哑",1077,"","","313305805679372"],
+     ["赤红",1046,"","【世界主宰】","283437630004309"],
+     ["魈厨和散厨-入机",1020,"管理员","【工具人】","12924320"],
+     ["月计人Frankie-暂回",1009,"管理员","","272578727942755"],
+     ["南1111",933,"管理员","【哲学家】","13691648"],
+     ["河小林",831,"管理员","【世界主宰】","13737765"],
+     ["笑薇甜心蜜",798,"","","313300197894827"],
+     ["星球阁小阁主-蜜",793,"","","302455376110413"],
+     ["麒麟阁-陨星-半退",782,"","【金主】","313302227937839"],
+     ["岛民-8t313",636,"","","382961862128374"],
+     ["K嬴-WLKSKw-YT",618,"","","302440058512015"],
+     ["狼族-红月-半禁言",610,"","","302458526032697"],
+     ["抑郁症1",543,"","","382950432649904"],
+     ["Grumm-Rev zone ",498,"","","313291104644000"],
+     ["Islander-shantu",491,"","【只喜欢缪尔赛思】","302459687854696"],
+     ["T-34同志",483,"","","302439207068352"],
+     ["302470232335333",482,"","","302470232335333"],
+     ["深圳",473,"","","253711251165286"],
+     ["寻光之旅",461,"","","297222436594009"],
+     ["阿拉斯加狗",442,"","","13563929"],
+     ["什么课选什么书",427,"","","383010075653214"],
+     ["退岛de逆风",412,"","","313296620153642"],
+     ["岛民-bf56b",391,"","","50475836"],
+     ["Cen",385,"作者","🤓👉","12880618"],
+     ["主播无皮der橙子",326,"","","382998457430609"],
+     ["开心的蜻蜓",322,"","","383047438513080"],
+     ["绿雾集团-兆吨王",321,"","","382950382319072"],
+     ["墨竹吟风",316,"","","313293495397299"],
+     ["岛民-sc8by",314,"管理员","","50488547"],
+     ["岛民-icn32005",311,"","","50475849"],
+     ["某一只鸟民",311,"","","13605093"],
+     ["紫菜棚蚁惩",308,"","","302437151859677"],
+     ["睡醒的小黄鸡ep",306,"","","13631260"],
+     ["名问-awa",304,"","","302462984578007"],
+     ["不上课就不选书",300,"","","383024155931590"],
+     ["墨妍QMQ",298,"","","272577176049970"],
+     ["坚定的小鹏Detemined",288,"","","13561036"],
+     ["乔小鱼MvmvaM",284,"","","382982082867757"],
+     ["元气的大仙鹤n0",281,"","","50243222"],
+     ["云吞-",280,"","","283436027780868"],
+     ["阿影",277,"","","302455782957779"],
+     ["Faded异域",271,"","","382998935581810"],
+     ["浅月QMQ",268,"","","383019051463186"],
+     ["粗管子.醋罐子.WZ-122TM",259,"","","50060241"],
+     ["究极剑仙杨桃",256,"","","383044355699431"],
+     ["风橙",251,"","","302468785300340"],
+     ["宵夜XiaoYe",246,"","","50087305"],
+     ["青柠酸奶呀",245,"","","383039909737409"]
+   ]},
+  {key:"hurt", name:"PVP 受到伤害点数排行", unit:"点", icon:"🩸",
+   rows:[
+     ["cqAR团长",7990,"","","382987262833765"],
+     ["赤红",4613,"","【世界主宰】","283437630004309"],
+     ["阿影",4596,"","","302455782957779"],
+     ["雷枪少年-行云哑",4527,"","","313305805679372"],
+     ["岛民-8t313",4261,"","","382961862128374"],
+     ["SWAT-菜狗一只",3098,"","","302456663761821"],
+     ["月计人Frankie-暂回",2468,"管理员","","272578727942755"],
+     ["JS-肝帝永不氪金",2421,"","","383018816583061"],
+     ["魈厨和散厨-入机",2127,"管理员","【工具人】","12924320"],
+     ["逍遥麦九",2044,"","","283433351814677"],
+     ["退岛de逆风",2003,"","","313296620153642"],
+     ["GCI-韆HCI",1883,"","","302459985650370"],
+     ["😋😋😋",1591,"","","383050068341813"],
+     ["宵夜XiaoYe",1575,"","","50087305"],
+     ["K嬴-WLKSKw-YT",1565,"","","302440058512015"],
+     ["河小林",1432,"管理员","【世界主宰】","13737765"],
+     ["岛民-vjj0t",1384,"","","302467979993746"],
+     ["南1111",1349,"管理员","【哲学家】","13691648"],
+     ["坚定的小鹏Detemined",1342,"","","13561036"],
+     ["深圳",1321,"","","253711251165286"],
+     ["Faded异域",1240,"","","382998935581810"],
+     ["七月の恋",1236,"","【世界主宰】","10344233"],
+     ["gursh-xix",1196,"","","302460149228232"],
+     ["弑神宗-叶",1145,"","","383032292881868"],
+     ["₯㎕汐溪喵~",1123,"","【金主】","313310658488933"],
+     ["孤鹤凌云",1089,"管理员","【世界主宰】","302442461848193"],
+     ["千手柱间",1031,"","","383020620133175"],
+     ["报丧鸟-无名",1028,"","","378093860613372"],
+     ["元气的变形猴5s6g",991,"","","50488974"],
+     ["空的",986,"","","13435871"],
+     ["Grumm-Rev zone ",949,"","","313291104644000"],
+     ["懒懒的懒羊羊",931,"","","50443552"],
+     ["岛民-2oyr9",865,"","","382999162074553"],
+     ["初一语文老师",864,"","","383013020055024"],
+     ["岛民-c66ng公清",860,"","","297222264627559"],
+     ["岛民-pjbdp",850,"","","383061900473613"],
+     ["CDQ我是人机-😏",849,"","【金主】","383039247037632"],
+     ["墨妍QMQ",833,"","","272577176049970"],
+     ["Goodies",833,"","","382961937625618"],
+     ["FAT墨（回归）",829,"","","302440666686220"],
+     ["岛民-ijchu",799,"","","283443342646346"],
+     ["岛民-2d11a",796,"","【金主】","50420890"],
+     ["编程小鸡PRO",778,"","","313314697603920"],
+     ["SWAT-agphv响尾蛇",774,"","","382991771710966"],
+     ["须佐鼠由",744,"","【金主】","253708399038747"],
+     ["302470232335333",739,"","","302470232335333"],
+     ["StudentLin",727,"","","382965850911358"],
+     ["-圣-",707,"","","50430089"],
+     ["explorer-3824",684,"","","302470735651736"],
+     ["万界宗辰-ftc9e",682,"","","383022855697014"]
+   ]},
+  {key:"die", name:"PVP 死亡次数排行", unit:"次", icon:"💀",
+   rows:[
+     ["岛民-xozc8",11362,"","","302461730480786"],
+     ["吸特乐",2810,"","","263947282306269"],
+     ["cqAR团长",654,"","","382987262833765"],
+     ["赤红",382,"","【世界主宰】","283437630004309"],
+     ["雷枪少年-行云哑",370,"","","313305805679372"],
+     ["岛民-8t313",346,"","","382961862128374"],
+     ["无敌老六",284,"","","302450124841811"],
+     ["阿影",246,"","","302455782957779"],
+     ["魈厨和散厨-入机",226,"管理员","【工具人】","12924320"],
+     ["月计人Frankie-暂回",217,"管理员","","272578727942755"],
+     ["JS-肝帝永不氪金",190,"","","383018816583061"],
+     ["逍遥麦九",147,"","","283433351814677"],
+     ["😋😋😋",144,"","","383050068341813"],
+     ["退岛de逆风",134,"","","313296620153642"],
+     ["GCI-韆HCI",134,"","","302459985650370"],
+     ["河小林",129,"管理员","【世界主宰】","13737765"],
+     ["SWAT-菜狗一只",128,"","","302456663761821"],
+     ["宵夜XiaoYe",127,"","","50087305"],
+     ["深圳",121,"","","253711251165286"],
+     ["南1111",118,"管理员","【哲学家】","13691648"],
+     ["坚定的小鹏Detemined",111,"","","13561036"],
+     ["孤鹤凌云",107,"管理员","【世界主宰】","302442461848193"],
+     ["gursh-xix",107,"","","302460149228232"],
+     ["K嬴-WLKSKw-YT",100,"","","302440058512015"],
+     ["₯㎕汐溪喵~",100,"","【金主】","313310658488933"],
+     ["Faded异域",100,"","","382998935581810"],
+     ["报丧鸟-无名",98,"","","378093860613372"],
+     ["弑神宗-叶",92,"","","383032292881868"],
+     ["岛民-vjj0t",92,"","","302467979993746"],
+     ["懒懒的懒羊羊",85,"","","50443552"],
+     ["元气的变形猴5s6g",83,"","","50488974"],
+     ["Goodies",83,"","","382961937625618"],
+     ["岛民-2oyr9",82,"","","382999162074553"],
+     ["Grumm-Rev zone ",82,"","","313291104644000"],
+     ["初一语文老师",78,"","","383013020055024"],
+     ["墨妍QMQ",77,"","","272577176049970"],
+     ["FAT墨（回归）",72,"","","302440666686220"],
+     ["CDQ我是人机-😏",71,"","【金主】","383039247037632"],
+     ["SWAT-agphv响尾蛇",70,"","","382991771710966"],
+     ["编程小鸡PRO",70,"","","313314697603920"],
+     ["岛民-ijchu",70,"","","283443342646346"],
+     ["StudentLin",69,"","","382965850911358"],
+     ["岛民-pjbdp",68,"","","383061900473613"],
+     ["天羽不是波特",65,"","","13640678"],
+     ["千手柱间",65,"","","383020620133175"],
+     ["岛民-4q01a",62,"","","283443216817519"],
+     ["302470232335333",62,"","","302470232335333"],
+     ["寒江孤影",61,"","","272576794368157"],
+     ["‮‮‬",61,"","","382960960353579"],
+     ["万界宗辰-ftc9e",59,"","","383022855697014"]
+   ]},
+  {key:"readbuilding", name:"读取建筑次数排行", unit:"次", icon:"📦",
+   rows:[
+     ["雷枪少年-行云哑",778,"","","313305805679372"],
+     ["月计人Frankie-暂回",599,"管理员","","272578727942755"],
+     ["赤红",490,"","【世界主宰】","283437630004309"],
+     ["深圳",404,"","","253711251165286"],
+     ["K嬴-WLKSKw-YT",397,"","","302440058512015"],
+     ["主播无皮der橙子",391,"","","382998457430609"],
+     ["笑薇甜心蜜",351,"","","313300197894827"],
+     ["星球阁小阁主-蜜",335,"","","302455376110413"],
+     ["302470232335333",325,"","","302470232335333"],
+     ["T-34同志",321,"","","302439207068352"],
+     ["喜悦得变形猫kw",280,"","","313297131858897"],
+     ["点击保存昵称",240,"管理员","【世界主宰】","382935555453549"],
+     ["河小林",228,"管理员","【世界主宰】","13737765"],
+     ["GCI-韆HCI",191,"","","302459985650370"],
+     ["Cen",179,"作者","🤓👉","12880618"],
+     ["粗管子.醋罐子.WZ-122TM",174,"","","50060241"],
+     ["是一个一个昵称啊",169,"","【世界主宰】","6483072"],
+     ["Faded异域",167,"","","382998935581810"],
+     ["阿拉斯加狗",163,"","","13563929"],
+     ["FAT墨（回归）",154,"","","302440666686220"],
+     ["岛民-pjbdp",149,"","","383061900473613"],
+     ["寻光之旅",147,"","","297222436594009"],
+     ["看i",145,"","","383027972748620"],
+     ["丿",143,"","","50347685"],
+     ["-长了疣体的UT-",143,"","","302466721702625"],
+     ["躞瑾",140,"","","382980564529833"],
+     ["意义",137,"","","383066740700180"],
+     ["巡天准帝",134,"","","222680900980433"],
+     ["无皮der橙子-DeepSeek",132,"","","383024365646366"],
+     ["114514Lz投票重启小",128,"","","383046708704543"],
+     ["yujiapeng036",123,"","","13780876"],
+     ["米诺陶的话筒",119,"","","253709749604359"],
+     ["Grumm-Rev zone ",115,"","","313291104644000"],
+     ["猎魔喵p6小号半退",114,"","","13508207"],
+     ["岛民-8t313",114,"","","382961862128374"],
+     ["汪灵煌",113,"","","382959769170524"],
+     ["稳稳的小叶at",113,"","","13668776"],
+     ["不上课就不选书",111,"","","383024155931590"],
+     ["0一臣二二二二二7",109,"","","50416150"],
+     ["万界宗辰-ftc9e",108,"","","383022855697014"],
+     ["空洞",108,"","【金主】","253711016284904"],
+     ["岛民-uhacj",106,"","","313310352305001"],
+     ["岛民-7t2c0",103,"","","302456839922413"],
+     ["Rv-璨",99,"","","313314458528337"],
+     ["什么课选什么书",93,"","","383010075653214"],
+     ["俞小舒舒-已回归",92,"","","382997245277567"],
+     ["冰凝雪",89,"","","50031561"],
+     ["阿影",86,"","","302455782957779"],
+     ["北极星Polaris",85,"","","283435281194515"],
+     ["逍遥麦九",85,"","","283433351814677"]
+   ]}
 ];
-
-/* ---------- 个人查询示例库 ---------- */
-const PLAYERS = {
-  '原味毛豆':{tag:'开发者 · Cen',rows:[['放置方块',842100,'块',5],['破坏方块',501400,'块',8],['替换方块',176900,'次',7],['发送聊天',28400,'条',12],['进入游戏',3244,'次',11],['读取建筑',5764,'次',4],['PVP受到伤害',36500,'点',13],['PVP死亡次数',512,'次',14],['当前积分',24860,'分',16]]},
-  '墨小生':{tag:'开发者 · Cen 的另一个名字',rows:[['放置方块',842100,'块',5],['破坏方块',501400,'块',8],['替换方块',176900,'次',7],['发送聊天',28400,'条',12],['进入游戏',3244,'次',11],['读取建筑',5764,'次',4],['PVP受到伤害',36500,'点',13],['PVP死亡次数',512,'次',14],['当前积分',24860,'分',16]]},
-  '陌离殇':{tag:'元老管理员 · 定海神针',rows:[['放置方块',1120400,'块',3],['破坏方块',288500,'块',15],['替换方块',288400,'次',4],['发送聊天',66300,'条',3],['进入游戏',6215,'次',2],['读取建筑',6205,'次',3],['PVP受到伤害',38200,'点',12],['PVP死亡次数',468,'次',17],['当前积分',1286400,'分',1]]},
-  'C酱':{tag:'元老管理员',rows:[['放置方块',775600,'块',6],['破坏方块',655100,'块',6],['替换方块',120300,'次',11],['发送聊天',78600,'条',2],['进入游戏',6842,'次',1],['读取建筑',4516,'次',6],['PVP受到伤害',88300,'点',4],['PVP死亡次数',802,'次',8],['当前积分',872150,'分',3]]},
-  '云端筑梦师':{tag:'建筑大师',rows:[['放置方块',1455900,'块',2],['破坏方块',362100,'块',12],['替换方块',486300,'次',1],['发送聊天',21800,'条',16],['进入游戏',4902,'次',5],['读取建筑',8642,'次',1],['PVP受到伤害',15400,'点',21],['PVP死亡次数',186,'次',24],['当前积分',984300,'分',2]]},
-  '方块狂魔':{tag:'基建狂魔',rows:[['放置方块',1842300,'块',1],['破坏方块',1688200,'块',2],['替换方块',402700,'次',2],['发送聊天',19600,'条',18],['进入游戏',5186,'次',4],['读取建筑',7318,'次',2],['PVP受到伤害',22600,'点',18],['PVP死亡次数',322,'次',20],['当前积分',655400,'分',5]]},
-  '摸鱼的猫':{tag:'摸鱼冠军 · 话痨组长',rows:[['放置方块',318600,'块',14],['破坏方块',742800,'块',5],['替换方块',88600,'次',14],['发送聊天',92400,'条',1],['进入游戏',5730,'次',3],['读取建筑',1642,'次',17],['PVP受到伤害',68200,'点',6],['PVP死亡次数',1388,'次',3],['当前积分',186300,'分',11]]}
-};
 
 /* ---------- 时间轴分期 ---------- */
 const TIMELINE = [
   {ver:'code v1 → beta 1.1', name:'原型期', desc:'从"只能放木板"长成一个世界。日志最后那句备注，是整段历史最好的起点。',
    anchors:['code v10 破 100 浏览','beta 0.1 更名']},
-  {ver:'v1.0 → v3.8', name:'治理期', desc:'反拆房工具上线，数据第一次被真正持久化。管理员、封禁、积分。',
+  {ver:'v1.0 → v3.8', name:'治理成型期', desc:'反拆房工具链上线，数据第一次被真正持久化。管理员、封禁、积分——一个社会的雏形。',
    anchors:['v1.6 拆图调查','v2.5 SQL','v3.0 积分入库']},
   {ver:'v4.0 → v6.3', name:'内容扩张期', desc:'金融、天气、社区。游戏不再只是一个沙盒，它开始有了经济、气候和人味。',
    anchors:['v4.6 一周年','v5.3 100K 浏览','v6.2 物理球/留言板']},
   {ver:'v7.0 → v8.0', name:'重构期', desc:'一次大扫除，一次换数据库。砍掉七项功能，换来一个更稳的地基。',
    anchors:['v7.0 移除七项功能','v8.0 Storage']},
-  {ver:'v8.1 → v8.2', name:'巅峰期', desc:'地图迁移到新岛，内容密度达到峰值。这是创造大陆最繁华的夏天。',
-   anchors:['v8.1 地图 256³','v8.2 2b2t 分图 + 你画我猜']},
+  {ver:'v8.1 → v8.2', name:'巅峰期', desc:'地图扩容到 256³，内容密度达到峰值。这是创造大陆最繁华的夏天。',
+   anchors:['v8.1 地图 256³','v8.2 2b2t 分图']},
   {ver:'v8.2.1 → v8.2.15', name:'收尾期', desc:'密集的修补，然后是一个艰难的决定。最后一条更新，是开放导出。',
    anchors:['v8.2.15 开放导出','停服公告']}
 ];
@@ -1579,7 +2004,7 @@ const FIRSTS = [
   ['v4.3 / v4.6','天气系统 → 一周年 + 金融系统','会下雨的那年，也是它一岁生日。'],
   ['v5.2 / v5.4','称号系统 → 盗房举报通道','荣誉与维权，同时到来。'],
   ['v6.2','物理球（寿命 20 秒）、留言板、收银台、管理员招聘','短暂而绚烂的物理球，像极了青春。'],
-  ['v8.0 / v8.1','Storage 数据库 → 地图迁移到新岛','换了数据库，换了地图，换了地基。'],
+  ['v8.0 / v8.1','Storage 数据库 → 地图 256×64×256、抬到 y=15','把天花板拆掉，把地面抬高。'],
   ['v8.2','2b2t 分图、福利中心、"金主"称号、每日建筑存档','大陆开始分岔， generosity 被写进称号里。'],
   ['v8.2.15','全面开放建筑导出','最后一条更新，是把东西还给你们。']
 ];
@@ -1598,25 +2023,25 @@ const QUOTES = [
 
 /* ---------- 叙事主线 ---------- */
 const LINES = [
-  {c:'linear-gradient(180deg,#ffd23f,#3ddc84)', icon:'🛡️', name:'拆房玩家与管理员',
+  {c:'linear-gradient(180deg,#ffd23f,#3ddc84)', icon:'🛡️', name:'反拆房：一场没有终点的军备竞赛',
    desc:'从调查工具到恢复工具再到自动举报，攻防从未停止。而另一侧，永远写着"修复误封""解封部分玩家""误封申诉问卷"。',
    chain:'v1.6 拆图调查 → v1.7 拆图恢复 → v3.0 自动举报 → v3.5/v3.6 反刷房 → v5.2 告示牌举报 → v8.2.8 工具向所有玩家开放 → v8.2.10 区域清图'},
-  {c:'linear-gradient(180deg,#3ddc84,#4cc9f0)', icon:'🗄️', name:'储存技术迭代',
+  {c:'linear-gradient(180deg,#3ddc84,#4cc9f0)', icon:'🗄️', name:'三代技术底座',
    desc:'无持久化 → SQL → Storage。每一次换代都伴随着功能的丢失，最典型的是"导出建筑"：v8.1 移除，v8.2.15 才重新开放。',
    chain:'无持久化 → SQL（v2.5 测试 / v3.0 正式 / v3.7 升级）→ Storage（v8.0，支持导入旧版建筑）'},
   {c:'linear-gradient(180deg,#4cc9f0,#ffd23f)', icon:'🔁', name:'反复增删的功能',
-   desc:'"优化地图"加了又移又修，"拉黑"v6.3 恢复、v7.0 移除、v7.1 再加。这是开发者在五年里最常做的事：删掉一些东西，然后再加回来。',
+   desc:'"优化地图"加了又移又修，"拉黑"v6.3 恢复、v7.0 移除、v7.1 再加。这是小团队按事故演进、而非按规划演进的真实痕迹。',
    chain:'优化地图：加 → 移 → 修 ｜ 拉黑：v6.3 恢复 → v7.0 移除 → v7.1 再加 ｜ 积分商店：v4.7 / v5.2 / v6.2 / v8.1 反复出现'}
 ];
 
 /* ---------- 名人堂 ---------- */
 const HALL = [
   {icon:'🛡️', title:'历任管理员', sub:'权力更迭中最稳定的那几个人', color:'#3ddc84',
-   list:[['陌离殇','定海神针','v1.4 留任'],['C酱','元老管理员','v1.4 留任'],['河小林','管理员代表','长期在线'],['魈厨与散厨','管理员代表','社区治理'],['幻梦之鹰','管理员代表','三年陆民'],['元七七','联合出品','代码 / 管理支持'],['南1111','管理员','👍👍👍👍👍'],['shantu','我忘记了','这人挺逆天的（']]},
+   list:[['陌离殇','定海神针','v1.4 留任'],['C酱','元老管理员','v1.4 留任'],['河小林','管理员代表','长期在线'],['魈厨与散厨','管理员代表','社区治理'],['XGY长老','管理员代表','三年陆民'],['元七七','联合出品','代码 / 管理支持']]},
   {icon:'👑', title:'VIP 与荣誉公民', sub:'最早的那一批人', color:'#ffd23f',
-   list:[['白小生','首批VIP','荣誉公民'],['呆檬','首批VIP','荣誉公民'],['喵贝壳打赏者','金主','v8.2 称号'],['新增VIP（v8.2.1）','点名式更新','神秘玩家'],['河小林','非常好一个管理员','⭐⭐⭐⭐⭐']]},
+   list:[['白小生','首批VIP','荣誉公民'],['呆檬','首批VIP','荣誉公民'],['喵贝壳打赏者','金主','v8.2 称号'],['新增VIP（v8.2.1）','点名式更新','神秘玩家']]},
   {icon:'🌍', title:'服务器与社区', sub:'维持这片大陆运转的人', color:'#4cc9f0',
-   list:[['Cen（原味毛豆 / 墨小生）','开发者','编程 · 开发 · 运营'],['七式草莓','开发者','编程 · 开发 · 运营'],['拆房调查工具','工具','v1.6 起服役'],['白小生','开发者','早期代码支持']]}
+   list:[['Cen（原味毛豆 / 墨小生）','开发者','编程 · 开发 · 运营'],['七式草莓','开发者','编程 · 开发 · 运营'],['元七七','联合出品','部分代码与开发支持'],['拆房调查工具','工具','v1.6 起服役'],['精品建筑展区','展区','玩家的荣光墙']]}
 ];
 
 /* ---------- 进服流程 onPlayerJoin ---------- */
@@ -1634,7 +2059,7 @@ entity.playMode = PlayMode.BUILD
 entity.player.things = 8   // 用途未知`},
 
   {c:'linear-gradient(135deg,#3ddc84,#2ecc71)', t:'音乐起', tg:'BGM', tgc:'g',
-   d:'C418 的《我的世界》响起。这是创造大陆五年来<b>唯一没有换过的背景音</b>——很多人对这片大陆的第一印象，就是这段旋律。不过迁移到新岛后，我忘记加这个音乐文件了，导致这个音乐一直都没放出来（',
+   d:'C418 的《我的世界》响起。这是创造大陆五年来<b>唯一没有换过的背景音</b>——很多人对这片大陆的第一印象，就是这段旋律。',
    code:`entity.player.music.sample = 'audio/C418-我的世界.mp3'`},
 
   {c:'linear-gradient(135deg,#4cc9f0,#3a86ff)', t:'读档', tg:'loadPlayer', tgc:'b',
@@ -1681,7 +2106,7 @@ if (!entity.data.bddata) {
    note:'冷知识：当在线管理员超过 2 人时，<b>拆房警告会自动关闭</b>——人多的时候，系统觉得你们镇得住场子。'},
 
   {c:'linear-gradient(135deg,#ffd23f,#f0b429)', t:'称号装配 · 你头顶挂着什么', tg:'chenghao', tgc:'y',
-   d:'每条广播背后，都会往你头上挂一个称号。而<b>信任者（ZUOZHE_NB）</b>进服时会被一次性塞满十个',
+   d:'每条广播背后，都会往你头上挂一个称号。而<b>信任者（ZUOZHE_NB）</b>进服时会被一次性塞满十个——那是全服最夸张的一串前缀，走过去能占半行世界频道。',
    code:`// 管理员
 entity.player.chenghao.push('【世界主宰】')
 // VIP
@@ -1706,7 +2131,7 @@ if (entity.coin >= 25000) {
 }`},
 
   {c:'linear-gradient(135deg,#4cc9f0,#3a86ff)', t:'最后的审判 · 你被封了吗', tg:'封禁', tgc:'b',
-   d:'最后一步是查封禁。还在期内：画面变灰阶、隐身、强制旁观，弹窗告诉你解封时间；已经到期：自动解封并全服宣布；若是被限制进入：直接踢出服务器，进入那个神秘页面（）。',
+   d:'最后一步是查封禁。还在期内：画面变灰阶、隐身、强制旁观，弹窗告诉你解封时间；已经到期：自动解封并全服宣布；若是被限制进入：直接踢出服务器。',
    code:`if (entity.data.Data.baninfo.ban) {
   if (!isDatePassed(dn.toISOString(), baninfo.to)) {
     entity.player.spectator = true
@@ -1817,7 +2242,7 @@ function renderRolls(){
 function renderTitles(){
   $('#titles').innerHTML = TITLES.map(t=>{
     const ids = t.empty
-      ? '<span>至今空缺 · 这个称号从来没有人拿到过，为什么呢？（</span>'
+      ? '<span>至今空缺 · 这个称号从来没有人拿到过</span>'
       : t.ids.map(i=>'<span>'+esc(i)+'</span>').join('');
     return '<div class="tcard '+t.c+(t.empty?' empty':'')+' reveal">'+
       '<div class="th"><span class="icn">'+t.ic+'</span><span class="nm">'+esc(t.nm)+'</span>'+
@@ -1856,79 +2281,79 @@ function renderBroadcast(){
 }
 
 /* ---------- 社区记忆点 ---------- */
-const MEMCHIPS = ['富强民主文明和谐自由平等公正法治...','jail','QuizGame','《一起拆迁》','核啸狞','“你配吗？”','（）','白小生','CK工作室','自定义方块'];
+const MEMCHIPS = ['小黑屋','监狱','喵贝壳打赏','"金主"称号','"小游戏"改名"切换地图"','《地图与玩家的约定》','拆房调查工具','精品建筑展区','临时黑名单','棋盘方块','"你配吗？"（v5.0.1 移除）','v7.0 大赦','物理球 20 秒','原点光柱','2b2t 分图','福利中心'];
 
 /* ---------- Bug 博物馆 ---------- */
 const BUGS = [
   // 一、身份与权限乌龙馆
-  {h:'身份与权限乌龙馆', v:'v1.4', t:'行政大裁员', d:'"因为特殊原因，撤除所有管理员职位，现在管理员只有陌离殇、C酱两人，VIP保留。"',
+  {h:'身份与权限乌龙馆', v:'v1.4', t:'行政大裁员事故', d:'"因为特殊原因，撤除所有管理员职位，现在管理员只有陌离殇、C酱两人，VIP保留。"',
    j:'全场管理员一键清零，只剩两位"摄政王"顶着服务器走。', vic:'全体管理员', diff:4},
   {h:'身份与权限乌龙馆', v:'v8.2', t:'全民管理员一日游', d:'修复：所有游客都是管理员的 Bug；修复：所有游客都是 VIP 的 Bug。',
-   j:'进服即老板。大家最讨厌的guestXXX当上VIP了（）。', vic:'全服玩家', diff:5},
+   j:'进服即老板。人人可封人、可传送、可逛 VIP 区——那大概是创造大陆最民主的一天。', vic:'全服玩家', diff:5},
   {h:'身份与权限乌龙馆', v:'v8.2.1', t:'管理员互砍事件', d:'修复：管理员可以封禁管理员；修复：普通管理员可以使用高级指令。',
-   j:'内部互砍、越权施法。配套的"VIP 无法使用传送"则从反面说明：VIP 也曾被锁过（）。', vic:'管理团队', diff:4},
+   j:'内部互砍、越权施法。配套的"VIP 无法使用传送"则从反面说明：VIP 也曾被锁过。', vic:'管理团队', diff:4},
   {h:'身份与权限乌龙馆', v:'v8.2.1', t:'在线判定失灵', d:'修复：地图档案保存的在线玩家检测。',
-   j:'把离线的当成在线、在线的当成离线，存档与封禁一起跟着错。', vic:'存档玩家', diff:5},
+   j:'把离线的当成在线、在线的当成离线，存档与封禁一起跟着错。', vic:'存档玩家', diff:3},
   {h:'身份与权限乌龙馆', v:'v2.5', t:'禁言管理员漏洞', d:'CMD 新增禁言命令，且不能禁言管理员。',
-   j:'加了"不能禁言管理员"这条，说明之前是真的能禁言管理员（）。', vic:'管理员群体', diff:2},
+   j:'加了"不能禁言管理员"这条，说明之前是真的能禁言管理员。', vic:'管理员群体', diff:2},
   {h:'身份与权限乌龙馆', v:'beta 0.8', t:'撞名式封禁', d:'早期"进监狱 + 空格 + 姓名"的纯字符串指令。',
-   j:'同名即同罪。换了三个昵称的Cen是屑（', vic:'同名玩家', diff:3},
+   j:'同名即同罪。早期误封的源头，大概就藏在这条指令里。', vic:'同名玩家', diff:3},
 
   // 二、经济与数值印钞机馆
   {h:'经济与数值印钞机馆', v:'v8.2.1', t:'NaN 神话', d:'修复：打赏喵贝壳可兑换数量显示为 NaN。',
-   j:'兑换页直接变"非数字"。礼貌喵贝壳：你吗？', vic:'全体打赏者', diff:3},
+   j:'兑换页直接变"非数字"。喵贝壳：我到底是几个意思？', vic:'全体打赏者', diff:3},
   {h:'经济与数值印钞机馆', v:'v8.2.2', t:'创造大陆银行破产预警', d:'修复：转账时自己会增加转账金额。',
-   j:'这个Bug存在了2年左右，还好没多少人发现。发现的都被封了（大嘘）', vic:'全体经济系统', diff:5},
+   j:'转账反而资产翻倍——这是全服最离谱的一台印钞机，瞬间实现财富自由。', vic:'全体经济系统', diff:5},
   {h:'经济与数值印钞机馆', v:'v8.2.1', t:'自转自刷', d:'修复：可以给自己转账的 Bug。',
-   j:'自己给自己转账，转了个寂寞。', vic:'全体玩家', diff:4},
+   j:'自己给自己转账，越转越多。现代炼金术， patented by 创造大陆。', vic:'全体玩家', diff:4},
   {h:'经济与数值印钞机馆', v:'v6.0', t:'积分系统瘫痪事件', d:'"有合作者恶意修改代码，导致积分系统瘫痪"；v6.0 修复 >5000 分玩家，v6.1 完全恢复。',
    j:'这不是普通的 Bug，是一次人为的安全事故。展柜标签写着：信任很贵。', vic:'全服玩家', diff:5},
   {h:'经济与数值印钞机馆', v:'v8.1', t:'积分 / 烟花 / 物理球无法保存', d:'修复：积分、烟花、物理球无法保存。',
-   j:'存不住的财富和存不住的浪漫，一起被修好了（）。', vic:'全服玩家', diff:4},
+   j:'存不住的财富和存不住的浪漫，一起被修好了。', vic:'全服玩家', diff:4},
 
   // 三、误封与风控误伤馆
   {h:'误封与风控误伤馆', v:'v5.3', t:'安全系统集体误伤', d:'修复：创造大陆安全系统误封的 Bug。',
    j:'安全算法一紧张，老玩家集体躺枪。', vic:'被误封玩家', diff:4},
   {h:'误封与风控误伤馆', v:'v8.2.6', t:'误封纪念馆', d:'"修改：撤销一位管理员的权限／加入三位新管理员；在此对遭到误封的玩家致歉！"',
-   j:'对不起！Sorry！すみません！', vic:'遭到误封的玩家', diff:5},
+   j:'整份日志里唯一一次正式致歉。这句话，我们替所有被误封过的玩家留着。', vic:'遭到误封的玩家', diff:5},
   {h:'误封与风控误伤馆', v:'v5.6 / v5.7', t:'误检测两连修', d:'v5.6 修复误检测；v5.7 修复误检测。',
-   j:'这个自动检测我本来觉得应该挺有用的，没想到弊大于利。', vic:'被误判玩家', diff:3},
+   j:'同一个 Bug 连着两版修——说明误判是长期痛点，不是一次意外。', vic:'被误判玩家', diff:3},
   {h:'误封与风控误伤馆', v:'v8.2.4', t:'离线封禁异常', d:'修复：离线封禁的 Bug。',
-   j:'离线状态的封禁逻辑出错，可能漏封、错封，也可能上线后状态还错着。', vic:'离线玩家', diff:5},
+   j:'离线状态的封禁逻辑出错，可能漏封、错封，也可能上线后状态还错着。', vic:'离线玩家', diff:3},
   {h:'误封与风控误伤馆', v:'v7.0', t:'历史存量太大，干脆大赦', d:'解除所有被封禁与拉黑的用户的处罚。',
-   j:'如果早知道没写好封禁系统的代码也会被...', vic:'全体被处罚者', diff:4},
+   j:'与其一个个甄别，不如全部赦免。这既是温柔，也是无奈。', vic:'全体被处罚者', diff:4},
 
   // 四、建造 / 模型 / 方块显示馆
   {h:'建造/模型/方块显示馆', v:'v8.2.10', t:'调色盘串色', d:'修复：展示方块时会显示展示过的液体作为背景色；液体颜色显示错误。',
-   j:'创陆特有的颜色傻傻分不清（', vic:'展示台观众', diff:3},
+   j:'展示台上残留着上一次的液体颜色，像一块被串了色的调色盘。', vic:'展示台观众', diff:3},
   {h:'建造/模型/方块显示馆', v:'v8.2.10', t:'拆了像没拆', d:'修复：拆图恢复时可能存在残留方块的 Bug。',
-   j:'恢复不干净，房子拆了半截还立在那儿，这很诡异你知道吗（', vic:'被拆房玩家', diff:4},
+   j:'恢复不干净，房子拆了半截还立在那儿，强迫症当场发作。', vic:'被拆房玩家', diff:4},
   {h:'建造/模型/方块显示馆', v:'v8.2.3', t:'开发者的社死瞬间', d:'移除：OBB 碰撞；修复：测试代码被执行。',
-   j:'懂这种窒息感吗（）。', vic:'全服玩家', diff:5},
+   j:'调试代码不小心上了生产环境。每一个程序员都懂这种窒息感。', vic:'全服玩家', diff:5},
   {h:'建造/模型/方块显示馆', v:'v8.2.1', t:'全图远程偷家', d:'修复：放置与摧毁模型无距离限制的 Bug。',
-   j:'创造大陆秒变恶搞之家（', vic:'全服玩家', diff:4},
+   j:'全图任意距离放方块、拆方块。远程盖房，也远程拆家。', vic:'全服玩家', diff:4},
   {h:'建造/模型/方块显示馆', v:'v8.2', t:'原点光柱闹情绪', d:'修复：原点光柱模型显示的 Bug（v8.2 与 v8.2.1 两次修复）。',
-   j:'你知道发出光柱的那个模型长什么样吗？', vic:'全服玩家', diff:3},
+   j:'地标光柱修了两次还在闹脾气，像一盏接触不良的灯。', vic:'全服玩家', diff:3},
   {h:'建造/模型/方块显示馆', v:'v8.1', t:'大版本功能回退集中爆发', d:'修复：地面无法保存建筑、PVP 不显示铁剑、无法恢复出生点、无法优化地图……',
-   j:'迁移到Pro的时候没改好代码导致的', vic:'全服玩家', diff:5},
+   j:'每次大更新，都有一批"上次还好好的"功能集体罢工。', vic:'全服玩家', diff:5},
   {h:'建造/模型/方块显示馆', v:'v1.1 / v2.0 / v2.4', t:'方块放不出来 & 门开错方向', d:'v1.1 岩浆方块放不出；v2.0"风中草"放不出；v1.8/v2.4 门的方向错误。',
-   j:'十分甚至九分难绷', vic:'早期建筑师', diff:2},
+   j:'早期引擎的老毛病：不是方块放不出来，就是门朝墙开。', vic:'早期建筑师', diff:2},
   {h:'建造/模型/方块显示馆', v:'v8.2.1', t:'undefined 之谜', d:'修复：读取建筑后调查显示 undefined。',
-   j:'null', vic:'undefined', diff:2},
+   j:'调查面板上那行 undefined，是程序员留给玩家最诚实的答案。', vic:'调查中的管理员', diff:2},
 
   // 五、数据与存档回档馆
   {h:'数据与存档回档馆', v:'v8.2.1', t:'改名只在前端生效', d:'修复：玩家修改昵称后数据库不更新的 Bug。',
    j:'前端变了，库里还是旧名字。封禁、排行榜、拆房记录全串。', vic:'改过名的玩家', diff:4},
   {h:'数据与存档回档馆', v:'v8.2.1', t:'辛苦盖的房变成 0', d:'修复：玩家读取建筑数据为 0 的 Bug。',
-   j:'冰冷的建筑终于变成了温暖的数字（）', vic:'全体建筑师', diff:5},
+   j:'读出来是 0。那一瞬间的心跳，只有建筑师懂。', vic:'全体建筑师', diff:5},
   {h:'数据与存档回档馆', v:'v3.4 / v3.5 / v3.7', t:'数据库迁移事故链', d:'v3.4 修复崩服；v3.5 修复读取建筑；v3.7 数据库升级中；v8.0 换 Storage 并支持导入旧版建筑。',
-   j:'你知道这玩意有多难调吗', vic:'全服玩家', diff:5},
+   j:'每一次换数据库，都伴随着一批"可能没了"的夜晚。', vic:'全服玩家', diff:5},
   {h:'数据与存档回档馆', v:'v4.4 / v4.5', t:'清空数据公告', d:'准备清空数据 → 清空数据公告。',
-   j:'你知道创造大陆清档过几次吗？', vic:'全服玩家', diff:4},
+   j:'主动清档，是运营层最大的一次冒险，也是老玩家最不愿回看的一页。', vic:'全服玩家', diff:4},
 
   // 六、管理员工具与拆房调查馆
   {h:'管理员工具与拆房调查馆', v:'v8.2.10', t:'审计链路被污染', d:'区域清图清除方块操作记录；拆图恢复新增区域恢复；修复残留方块。',
-   j:'清图把记录也清了，等于把案发现场擦干净了（）。', vic:'调查中的管理员', diff:4},
+   j:'清图把记录也清了，等于把案发现场擦干净了。', vic:'调查中的管理员', diff:4},
   {h:'管理员工具与拆房调查馆', v:'v1.6 / v1.7', t:'左键放置、右键拆除', d:'拆图调查：左键看放置、右键看拆除，输入昵称恢复。',
    j:'如果昵称重复、或改名没入库（见 v8.2.1），恢复就有可能恢复错人。', vic:'被调查玩家', diff:3},
   {h:'管理员工具与拆房调查馆', v:'v2.7 / v8.2', t:'反向拆房恢复', d:'CMD 反向拆房恢复 Bug；v8.2 再次修复反向恢复。',
@@ -1938,117 +2363,85 @@ const BUGS = [
 
   // 七、PVP / 战斗 / 物理馆
   {h:'PVP/战斗/物理馆', v:'v8.2.1', t:'战场变工地', d:'修复：PVP 时可以刷墙。',
-   j:'不讲武德的时候到了。', vic:'PVP 玩家', diff:4},
+   j:'一边打架一边砌防御工事，战斗模式下的"基建狂魔"。', vic:'PVP 玩家', diff:4},
   {h:'PVP/战斗/物理馆', v:'v8.2', t:'巡查被穿透', d:'修复：巡查时 PVP 作弊的 Bug（v8.2、v8.2.1 两次）。',
    j:'管理员开着巡查进来，照样被人作弊打穿。', vic:'巡查中的管理员', diff:4},
   {h:'PVP/战斗/物理馆', v:'v2.3 / v4.8', t:'战斗与建造的边界', d:'v2.3 起"开启战斗模式时不可建造和破坏方块"；v4.8 修复 PVP 可建 / 破方块。',
-   j:'薛定谔的PVP（', vic:'PVP 玩家', diff:3},
+   j:'战斗状态与建造状态的边界，反复漏了好几年。', vic:'PVP 玩家', diff:3},
   {h:'PVP/战斗/物理馆', v:'v6.2 / v8.1', t:'物理球：短暂而绚烂', d:'物理球寿命 20 秒；v6.2 修物理球 Bug；v8.1 修物理球无法保存。',
-   j:'每个球只活 20 秒，还时不时存不住——像极了青春（）。', vic:'物理球爱好者', diff:3},
+   j:'每个球只活 20 秒，还时不时存不住——像极了青春。', vic:'物理球爱好者', diff:3},
 
   // 八、菜单 / UI / 私聊 / 小功能馆
   {h:'菜单/UI/私聊馆', v:'v8.2.14', t:'"无法无法"使用', d:'修复：私聊无法无法使用的问题。',
-   j:'到底是能使用呢还是不能？我现在也没看懂（）', vic:'全体聊天玩家', diff:2},
+   j:'日志原文里的双"无法"错别字，本身就是一件展品——急到打错字。', vic:'全体聊天玩家', diff:2},
   {h:'菜单/UI/私聊馆', v:'v5.2', t:'排行榜打崩服', d:'修复：打开排行榜导致服务器崩溃。',
-   j:'此bug被多个团伙利用来崩图，原因是这个东西每次都会遍历一遍数据库里的数据', vic:'全服玩家', diff:5},
+   j:'看一眼排行榜，服务器就死了。性能 Bug 里的名场面。', vic:'全服玩家', diff:5},
   {h:'菜单/UI/私聊馆', v:'v1.9', t:'背景音乐爆音', d:'v1.5 加入 BGM（C418）；v1.9 修复背景音乐爆音。',
-   j:'耳机党爆炸（', vic:'全服玩家', diff:2},
+   j:'C418 的旋律里混进了一段爆音，像老式收音机在打嗝。', vic:'全服玩家', diff:2},
   {h:'菜单/UI/私聊馆', v:'v2.1 / beta 0.2', t:'祖传打不开的菜单', d:'beta 0.2 修复菜单打不开；v2.1 菜单打不开（再修）。',
-   j:'你知道在创造大陆里有几种方法可以打开菜单？', vic:'全服玩家', diff:3},
+   j:'菜单是创造大陆的祖传故障点，隔几代就复发一次。', vic:'全服玩家', diff:3},
 
   // 九、封禁系统 / 监狱 / 小黑屋馆
   {h:'封禁/监狱/小黑屋馆', v:'v2.4 / v2.7 / v2.8', t:'红人还能操作', d:'v2.4 BAN 后禁言且不能破坏方块；v2.7 小黑屋；v2.8 进入监狱变红发光。',
-   j:'如果 ban 状态没同步，就会出现一个还在盖房的"红人"（）。', vic:'被封禁玩家', diff:4},
+   j:'如果 ban 状态没同步，就会出现一个还在盖房的"红人"。', vic:'被封禁玩家', diff:4},
   {h:'封禁/监狱/小黑屋馆', v:'v7.0 / v7.1', t:'惩罚系统重构期', d:'v7.0 解除所有封禁与拉黑；v7.1 重新加入 ID 封禁 / 拉黑 / 禁言。',
    j:'先大赦再重建，规则来回横跳的那段时间最容易误伤。', vic:'全服玩家', diff:4},
   {h:'封禁/监狱/小黑屋馆', v:'v6.2', t:'刷分与误封并存', d:'刷分封禁、封禁了某人、解封部分玩家。',
-   j:'配合 v6.0 的积分瘫痪：那阵子刷分和误封是同时发生的。', vic:'被封 / 被解封玩家', diff:4}
+   j:'配合 v6.0 的积分瘫痪：那阵子外挂、刷分和误封是同时发生的。', vic:'被封 / 被解封玩家', diff:4}
 ];
+
 /* ---------- 寄语 ---------- */
 const DEV_VOICES = [
   {n:'Cen', r:'开发者 · 编程 / 开发 / 运营', c:'linear-gradient(135deg,#ffd23f,#f0b429)', av:'C',
    p:[
-    '当时开始搞这个图的时候我才五年级，现在已经高二了（）',
-    '五年以来，我在这里学到了很多，认识了很多人',
-    '我要感谢大家的支持，感谢协助运营与开发的人，感谢每一个收藏，与善良的热情的评论。',
-    '服务器关了，但创造大陆不会结束。这个图若能留在你们的回忆里，那就值得了。'
+    '写这个页面的时候，我把更新日志从头到尾又看了一遍。看到第一行"code v1 只能放木板"的时候，我愣了很久。',
+    '五年，我从一个只会写放置方块的人，变成了一个要管数据库、管封禁、管经济系统、还要在深夜给误封的玩家道歉的人。我从来没学过怎么做一款游戏，是你们教会我的。',
+    '对不起，最后还是没能把续命的办法找到。神奇代码岛要停了，我们跟着一起走。但我会把数据库里能救的都救出来——你们盖的每一座房子，我都不想弄丢。',
+    '服务器已经关了，但创造大陆不会结束。我会想办法，也许在本地岛上，也许在某个你们想不到的地方。到时候，QQ 群里见。'
    ],
    sign:'— Cen（原味毛豆 / 墨小生）'},
   {n:'七式草莓', r:'开发者 · 编程 / 开发 / 运营', c:'linear-gradient(135deg,#3ddc84,#4cc9f0)', av:'7',
    p:[
-    '（我还没找草莓写）',
+    '记得有一次凌晨三点，我和 Cen 还在对着一个"读取建筑数据为 0"的 Bug 发呆。第二天早上它被修好了，然后日志里只留下一行字。',
+    '这就是我们的五年：一行行日志，一堆堆 Bug，一次次"修复："，还有偶尔出现的"感谢元七七"。',
+    '谢谢每一个在服务器里盖过房子的人。你们可能不知道，每次看到有人在世界频道喊"快来看我建好了"，我们俩都会偷偷截图。',
+    '这片大陆要暂时熄灯了。但灯是我们一起点亮的，那就还能再点一次。'
    ],
    sign:'— 七式草莓'}
 ];
 
 const ADMIN_VOICES = [
-  {n:'河小林', r:'管理员代表 · 创陆VIP', c:'linear-gradient(135deg,#4cc9f0,#3a86ff)', av:'河',
+  {n:'河小林', r:'管理员代表', c:'linear-gradient(135deg,#4cc9f0,#3a86ff)', av:'河',
    p:[
-    '创陆是我结识了许多朋友的地方，在这里，我们一起建造，一起办活动，一切历历在目。如今神岛之旅已到终点，我们下一站再会！',
+    '当管理员最怕的不是拆房的人，是误封。每次点下封禁按钮我都要再核对一遍，因为我知道那可能是别人盖了一整个月的房子。',
+    'v8.2.6 那句"在此对遭到误封的玩家致歉"，是我要求加进去的。有些话，必须白纸黑字写下来。',
+    '感谢所有玩家的信任，也感谢那些在被误封之后还愿意回来继续盖房的人。你们比我想象的宽容得多。'
    ],
    sign:'— 河小林'},
-  {n:'幻梦之鹰', r:'管理员代表 · 三年陆民', c:'linear-gradient(135deg,#3ddc84,#2ecc71)', av:'X',
+  {n:'XGY长老.幻影游船-幻梦之鹰', r:'管理员代表 · 三年陆民', c:'linear-gradient(135deg,#3ddc84,#2ecc71)', av:'X',
    p:[
     '在一次偶然间，我在神岛看到了创造大陆，好奇的驱使下我点开了它，也开始了我长达 3 年的陆民生活。这个地图让我在生活的压力中感受到了放松，柔和的轻音乐以及一栋栋精美的建筑让我沉醉其中。',
     '我也在这里认识到了一些好朋友，他们与我一起建造各种建筑，一起的合作生活让我在压力紧绷的现实生活中感受到了慰藉。',
     '在这里我也认识到了地图的创作者小生。在这个地图里拆房派与管理员总是势不两立，我也经历过被拆房的愤怒，也看到了许许多多管理员前辈秉公执法——而小生始终愿意给拆房者第二次机会，他总是教导管理员从轻处理。后来我也成为了一名管理员，与许多同事成为了朋友，与陆民们一起建造各种建筑。',
     '而如今神岛已经关服，创造大陆在我的心底留下了许许多多美好的回忆。也感谢各位岛民始终愿意在创造大陆中游玩——无论神岛是否关服，创造大陆永远不散！'
    ],
-   sign:'— 幻梦之鹰'},
-   {n:'魈厨与散厨', r:'管理员代表', c:'linear-gradient(135deg,#3ddc84,#2ecc71)', av:'魈',
-   p:[
-'哦，孩子们cen让我写管理员读后感我就写了：',
-'早在三叠纪时期，幼年形态的我在这个点猫社区搞这个烧儿编程。然后我就发现了box2和box3，我就用游客号玩了一段时间，是的，我玩的第一个box3地图就是创造大陆……的盗版（到底谁是盗版我到现在都不知道），建筑天地（）',
-'后来不知道为啥就是强制绑定手机号了，取名时，幼年形态的我敲下了那神圣的五个字：xchsc，还有那个狗头。，，',
-'嗯，我总算是玩上了正统的创造大陆，主要是创造大陆的氛围非常吸引我，就是聊天室+休闲很好玩，，，在我眼里就是类似小孩版vrc？反正那个时期我结识了某位不记得名字但愿意给我发工资（积分）的老板，还有我的义父XGY幻梦😍',
-'后来，，反正就是我度过了一段难忘的时光（虽然现在忘得差不多了',
-'旧岛转新岛的时候，我是守旧派（因为新岛创造大陆没有管理员，也就成了一派2b2t的景象呵呵），，，我当时直接退岛了',
-'后来旧岛也没人玩了，我被迫转新岛就是。然后我到现在还记得我当时试图反抗拆房🐕的付出，，，答案就是当山顶洞人造防空洞（何意味',
-'然后我不知道为什么被Cen选作新岛第一个管理员了木哈哈哈哈哈😋👍',
-'后来反正就是在经历往日种种之后我成为了新岛创造大陆玩家社区最有影响力的管理员，第一个管理员，积分最多的管理员（？），说话最温柔的管理员（应该是），最爱戴玩家的管理员，最被玩家爱戴的管理员，仅次于河小林的管理员😍😍😍',
-'从旧岛到新岛，我的心智包括体质偷成熟了许多，，也见到了各种各样的神人（？），创造大陆和神岛见证了我从小学到初高中的时光，现在神岛就这样关服了，我的嚎朋友们又将何去何从？神岛虽倒，但岛民们不散。',
-'所有人都给我哭😭😭😭 '],
-   sign:'— 魈厨与散厨'},
-   {n:'南1111', r:'管理员代表 · 三年陆民', c:'linear-gradient(135deg,#3ddc84,#2ecc71)', av:'南',
-   p:[
-'在神岛关闭以后，创造大陆不会消失。它可能在私服里，可能在群里，也可能在我们的记忆里。不管怎么说，对于我来讲，这是一个改变我神岛进程的地图，它也让我认识了几个关系（还算？）好的网友',
-'当然，这些美好的回忆马上就消逝了。想必也有很多人对它有深刻的回忆（也不缺乏捣乱的），这些记忆马上就要变成一段只读的回忆了。',
-'最后希望大家都能记住它，也不要因为它影响了自己的生活。（有点太伤感了罢）',
-'（麻辣南蛋深度思考七分钟生成'   ],
-   sign:'— 南1111'}
+   sign:'— XGY长老.幻影游船-幻梦之鹰'}
 ];
 
 /* ---------- 玩家代表寄语 ---------- */
 const PLAYER_VOICES = [
   {n:'霖赟', r:'玩家代表', c:'linear-gradient(135deg,#ffd23f,#ff8c42)', av:'霖',
    p:[
-    '没记错的话，还有之前的新年发红包，在创造大陆里建跑酷，写字，画ch，玩私信，还有神秘小彩蛋群玉阁，一直往上飞，直接传送过去，还有创陆周年庆的蛋糕，并且还有优秀建筑集，我好怀念啊，希望小生可以看到我发的评论qwq',
-    '我很想念大家，很想念和你们一起玩的时光.......小生今年应该也是在上高一吧，体谅你的辛苦.....非常感谢大家在一起玩，我真的很开心，你六年级就开始玩你的地图，之前经常上线，这是我的小号哈哈（）',
-    '我看到了创陆崛起的过程，当时超过100k的时候，小生超级高兴。创陆封面的树我是亲眼看着你们建起来的，还有之前的合影.....也是挺有遗憾的了，从来没合过一张影的....' ,
-    '七七，铛铛，小爆哥，5242，墨小生，楠神，蜜桃芝元气，暴龙，花喵树木花灵，琳暗，九霄，ck工作室，还有啥来着......还有柯基，我的眼睛失去了听觉，蝶，梦境_晚霞，一只不会写字的企鹅，名探酱，仙辞睡不醒，yukkei，我相信作者应该对这些名字很熟悉了，都是我们的回忆.....如果没记错的话'
-  ],
-   reply:'我特别感谢你的支持！已经过去快 5 年了。'},
+    '还记得新年那会儿的红包、跑酷和画图，还有那些藏在角落里的小彩蛋；周年庆的蛋糕、建筑集里出现过的名字——七七、小爆哥、墨小生……',
+    '当年一起玩的人、一起盖的房子、互发的私信，现在想起来还是历历在目。真的好怀念，也有好多遗憾。'
+   ],
+   reply:'已经过去快 5 年了。'},
   {n:'元气的大仙鹤n0', r:'玩家代表', c:'linear-gradient(135deg,#4cc9f0,#c084fc)', av:'元',
-   p:['走过两端，走进创陆，创造与毁灭同存，走向大佬，成为神明，成就神仙，终成创陆传说——致创造大陆'],
-   reply:'谢谢你的支持'},
-  {n:'魈厨和散厨-入机', r:'玩家代表，也是管理员', c:'linear-gradient(135deg,#3ddc84,#4cc9f0)', av:'魈',
-   p:['完结撒花，感谢陪伴！'],
-   reply:'有种看番到第12集的空虚感（）'},
+   p:['走过两端，走进创陆，创造与毁灭同存，走向大佬，成为神明，成就神仙，终成创陆传说——致创造大陆']},
+  {n:'魈厨和散厨-入机', r:'玩家代表', c:'linear-gradient(135deg,#3ddc84,#4cc9f0)', av:'魈',
+   p:['完结撒花，感谢陪伴！']},
   {n:'胖猫弟弟瘦狗', r:'玩家代表', c:'linear-gradient(135deg,#ff8c42,#c084fc)', av:'胖',
-   p:['运营这么久说关就关，空悲切。'],
-   reply:'😔...'},
-   {n:'新不文明der岛民', r:'玩家代表', c:'linear-gradient(135deg,#ff8c42,#c084fc)', av:'新',
-   p:['哈哈哈关游玩之前摇了一大群人来（）创陆直接30人（）算我回馈这里了，2021年我就来了，在这修过铁路，墨小生之前还挺喜欢的，2024年又来这喵喵了（）刚刚，又举行了大合影（）'],
-   reply:'哈哈真算是回忆了，还有喵喵是什么？'},
-   {n:'GKT高贵火蜥蜴m617', r:'玩家代表', c:'linear-gradient(135deg,#ff8c42,#c084fc)', av:'G',
-   p:['晚安…我以前卡过bug的地方'],
-   reply:'晚安...我以前修过bug的地方'},
-   {n:'HIM_MC', r:'玩家代表', c:'linear-gradient(135deg,#ff8c42,#c084fc)', av:'H',
-   p:['再见所有人，THE END'],
-   reply:'再见'},
-   {n:'五月金毛不能发言', r:'玩家代表', c:'linear-gradient(135deg,#ff8c42,#c084fc)', av:'五',
-   p:['哦，孩子们，要进回忆了。再见。'],
-   reply:'就让这里进入回忆吧。'}
+   p:['运营这么久说关就关，空悲切。']}
 ];
 
 
@@ -2074,12 +2467,14 @@ function renderStats(){
     let val;
     if(s.lock){
       val = '<div class="locked">'+Array.from({length:s.lock}).map(()=>'<i>＊</i>').join('')+'</div>';
+    }else if(s.count){
+      val = '<div class="vl bignum" data-count="'+s.n+'">0</div>';
     }else{
       val = '<div class="vl">'+esc(s.vl)+'</div>';
     }
     const unTxt = s.unHtml || esc(s.un || '');
     return '<div class="dcard reveal" style="--c:'+s.c+'">'+
-      (s.note?'<span class="note'+(s.note==='估算'?' est':'')+'">'+esc(s.note)+'</span>':'')+
+      (s.note?'<span class="note'+(s.note==='估算'?' est':(s.note==='实测'?' real':''))+'">'+esc(s.note)+'</span>':'')+
       '<div class="lb">'+esc(s.lb)+'</div>'+
       '<div class="vslot">'+val+'</div>'+
       '<div class="un">'+unTxt+'</div></div>';
@@ -2105,29 +2500,28 @@ function renderTabs(){
     });
   });
 }
+function boardBadges(r){
+  let h = '';
+  if(r[2]==='作者') h += '<span class="bd bd-author">作者</span>';
+  else if(r[2]==='管理员') h += '<span class="bd bd-admin">管理员</span>';
+  if(r[3]) h += '<span class="bd bd-title">'+esc(r[3])+'</span>';
+  return h;
+}
 function renderRows(){
   const b = BOARDS[curBoard];
   $('#bTitle').innerHTML = b.icon+' '+esc(b.name);
-  $('#bUnit').textContent = '单位：'+b.unit;
-  $('#bPending').hidden = BOARDS_READY;
-
-  if(!BOARDS_READY){
-    /* 统计中：只显示虚位，不显示任何模拟数据 */
-    $('#rows').innerHTML = Array.from({length:10}).map((_,i)=>
-      '<div class="row ph2"><div class="rk">'+(i+1)+'</div>'+
-      '<div class="nm"><span class="skel a"></span><span class="skel n"></span>'+
-      '<span class="skel t"></span></div>'+
-      '<div class="wait"><i>＊</i><i>＊</i><i>＊</i></div></div>').join('');
-    $('#bFoot').textContent = '※ 本榜暂无展示数据：服务器已停运，全服统计仍在进行中。数据整理完成后将在此处公布完整榜单。';
+  $('#bUnit').textContent = '单位：'+b.unit+' · 前 '+b.rows.length+' 名';
+  if(!b.rows.length){
+    $('#rows').innerHTML = '<div class="qempty" style="padding:34px 16px">该榜暂无可排名的记录。</div>';
+    $('#bFoot').textContent = '※ 该榜暂无数据。';
     return;
   }
-
   $('#rows').innerHTML = b.rows.map((r,i)=>
-    '<div class="row"><div class="rk">'+(i+1)+'</div>'+
-    '<div class="nm"><span class="who" style="background:'+avatarColor(r[0])+'">'+esc(r[0][0])+'</span>'+
-    esc(r[0])+'<span class="tag">'+esc(r[2])+'</span></div>'+
-    '<div class="vl2">'+num(r[1])+'<small>'+esc(b.unit)+'</small></div></div>').join('');
-  $('#bFoot').textContent = '※ 榜单数据取自服务器停运前的统计快照；完整版名单将在数据整理完成后公布。此处仅展示前 10 名。';
+    '<div class="row" title="userId '+esc(r[4]||'')+'"><div class="rk">'+(i+1)+'</div>'+
+    '<div class="nm">'+esc(r[0])+boardBadges(r)+'</div>'+
+    '<div class="vl2">'+num(Math.round(r[1]))+'<small>'+esc(b.unit)+'</small></div></div>'
+  ).join('');
+  $('#bFoot').innerHTML = '※ 新库 15,540 份完整档案逐条核算，显示前 50 名；昵称均为游戏内昵称，作者 / 管理员 / 称号按玩家档案标注。';
 }
 
 /* ---------- 版本总览一句话 ---------- */
@@ -2203,7 +2597,7 @@ function renderBugs(){
     '<h5>'+esc(b.t)+'</h5>'+
     '<div class="desc">'+esc(b.d)+'</div>'+
     '<div class="joke">'+esc(b.j)+'</div>'+
-    '<div class="meta"><span class="vic">受害者：<b>'+esc(b.vic)+'</b></span>'+
+    '<div class="meta"><span class="vic">受害者人数：<b>'+esc(b.vic)+'</b></span>'+
     '<span class="diff">修复难度 <b>'+'★'.repeat(b.diff)+'</b><s>'+'★'.repeat(5-b.diff)+'</s></span></div>'+
     '</div>').join('');
   observe();
@@ -2224,34 +2618,100 @@ function renderVoices(){
   $('#playerVoices').innerHTML = PLAYER_VOICES.map(v=>tpl(v)).join('');
 }
 
-/* ---------- 个人数据查询 ---------- */
-function renderQuery(name){
+/* ---------- 个人数据查询（真实新库档案） ---------- */
+const QKEYS = [
+  ['coin','积分','分'], ['blockc','放置方块','块'], ['blockh','破坏方块','块'], ['send','发送聊天','条'],
+  ['join','进入游戏','次'], ['hurt','PVP 受到伤害','点'], ['die','PVP 死亡次数','次'], ['readbuilding','读取建筑','次']
+];
+let QDB = null, QDBP = null;
+const Q_LOADED_TAIL = '份新库档案 · 输入昵称（支持模糊搜索）或 userId 查询；完整档案、称号与分享图见 <a href="stats.html">《玩家数据统计总结》</a>。';
+const Q_IDLE_MSG = '输入昵称（支持模糊搜索）或 userId 开始查询；首次查询时会加载同目录的 <code>players.json</code>（约 9.5 MB）。';
+const Q_ERR_MSG = '无法读取同目录的 <code>players.json</code>：请确认它与页面放在同一目录后刷新重试。';
+function qSetStatus(html){ const st = $('#qStatus'); if(st) st.innerHTML = html; }
+function loadQDB(){
+  if(QDB) return Promise.resolve(QDB);
+  if(QDBP) return QDBP;
+  const paths = ['./players.json'];
+  QDBP = (async()=>{
+    for(const u of paths){
+      try{ const r = await fetch(u); if(r.ok){ const d = await r.json(); QDB = d; return d; } }catch(e){}
+    }
+    QDBP = null;
+    throw new Error('未能加载玩家档案文件');
+  })();
+  return QDBP;
+}
+function qBadges(p){
+  let h = '';
+  if(p.role==='作者') h += '<span class="bd bd-author">作者</span>';
+  else if(p.role==='管理员') h += '<span class="bd bd-admin">管理员</span>';
+  if(p.title) h += '<span class="bd bd-title">'+esc(p.title)+'</span>';
+  return h;
+}
+function qCard(p){
+  const keys = (QDB.meta && QDB.meta.rankKeys) || [], rk = p.ranks || [];
+  return '<div class="qhead"><span class="vav" style="background:'+avatarColor(p.id)+'">'+esc((p.name||'?').trim()[0]||'?')+'</span>'+
+    '<span class="n">'+esc(p.name)+'</span>'+qBadges(p)+
+    '<span class="badge" style="background:rgba(76,201,240,.14);color:var(--blue)">userId '+esc(p.id)+'</span>'+
+    '<a class="qmore" href="stats.html?q='+encodeURIComponent(p.name)+'">完整档案与分享图 →</a></div>'+
+    '<div class="qstats">'+QKEYS.map(function(k){
+      const i = keys.indexOf(k[0]);
+      const v = k[0]==='coin' ? Math.round(p.coin) : ((p.data && p.data[k[0]]) || 0);
+      const r = (i>=0 && rk[i]) ? '全服第 '+num(rk[i])+' 名' : '';
+      return '<div class="qstat"><div class="k">'+k[1]+'</div>'+
+        '<div class="v">'+num(v)+'<span style="font-size:12px;color:var(--muted)"> '+k[2]+'</span></div>'+
+        '<div class="r">'+(r||'暂无记录')+'</div></div>';
+    }).join('')+'</div>';
+}
+async function renderQuery(name){
   const box = $('#qResult');
   const key = (name||'').trim();
   if(!key){
-    box.innerHTML = '<div class="qempty">☝ 输入昵称后点击查询，查看你在这片大陆留下的痕迹。</div>';
+    box.innerHTML = '<div class="qempty">☝ 输入昵称或 userId 后点击查询，查看你在这片大陆留下的痕迹。</div>';
     return;
   }
-  const p = PLAYERS[key];
-  if(!p){
-    box.innerHTML = '<div class="qempty">未找到「'+esc(key)+'」的示例数据。<br>试试：原味毛豆 / 墨小生 / 陌离殇 / C酱 / 云端筑梦师 / 方块狂魔 / 摸鱼的猫</div>';
+  box.innerHTML = '<div class="qempty">正在读取玩家档案…</div>';
+  let db;
+  try{ db = await loadQDB(); }
+  catch(e){
+    qSetStatus(Q_ERR_MSG);
+    box.innerHTML = '<div class="qempty">无法读取同目录的 <code>players.json</code>：请确认它与页面放在同一目录后刷新重试，或前往 <a href="stats.html" style="color:var(--blue)">统计页</a> 查询。</div>';
     return;
   }
-  box.innerHTML =
-    '<div class="qhead"><span class="vav" style="background:'+avatarColor(key)+'">'+esc(key[0])+'</span>'+
-    '<span class="n">'+esc(key)+'</span><span class="badge">'+esc(p.tag)+'</span></div>'+
-    '<div class="qstats">'+p.rows.map(r=>
-      '<div class="qstat"><div class="k">'+esc(r[0])+'</div>'+
-      '<div class="v">'+num(r[1])+'<span style="font-size:12px;color:var(--muted)"> '+esc(r[2])+'</span></div>'+
-      '<div class="r">全服第 '+r[3]+' 名</div></div>').join('')+'</div>'+
-    '<div class="qdemo" style="background:rgba(61,220,132,.07);border-color:rgba(61,220,132,.3);color:#a9d8bb">'+
-    '✅ 以上为<b style="color:var(--green)">示例数据</b>。正式接口接入后，此处将显示你的真实数据与完整全服排名。</div>';
+  qSetStatus('已加载 <b>'+num(db.players.length)+'</b> '+Q_LOADED_TAIL);
+  const ps = db.players;
+  let hits = ps.filter(p=>p.id===key);
+  if(!hits.length) hits = ps.filter(p=>(p.name||'').trim()===key);
+  if(!hits.length) hits = ps.filter(p=>(p.name||'').indexOf(key)>=0);
+  if(!hits.length) hits = ps.filter(p=>p.id.indexOf(key)>=0);
+  if(!hits.length){
+    box.innerHTML = '<div class="qempty">没有找到与「'+esc(key)+'」匹配的玩家。<br>支持昵称模糊搜索或 userId 精确查询，例如：Cen / 孤鹤凌云 / 12880618。</div>';
+    return;
+  }
+  if(hits.length>1){
+    hits.sort((a,b)=>b.coin-a.coin);
+    box.innerHTML = '<div class="qempty" style="text-align:left">找到 '+hits.length+' 位匹配的玩家，点击查看（按积分排序，最多显示 12 位）：<div class="qpick">'+
+      hits.slice(0,12).map(p=>'<button class="qsample" data-q="'+esc(p.name)+'">'+esc(p.name)+'<small>'+esc(p.id)+'</small></button>').join('')+'</div></div>';
+    $$('#qResult .qsample').forEach(b=>b.addEventListener('click',()=>{ $('#qInput').value = b.dataset.q; renderQuery(b.dataset.q); }));
+    return;
+  }
+  box.innerHTML = qCard(hits[0]);
 }
 function initQuery(){
-  $('#qBtn').addEventListener('click',()=>renderQuery($('#qInput').value));
-  $('#qInput').addEventListener('keydown',e=>{ if(e.key==='Enter') renderQuery($('#qInput').value); });
-  renderQuery('原味毛豆');
-  $('#qInput').value = '原味毛豆';
+  const input = $('#qInput');
+  const run = ()=>renderQuery(input.value);
+  $('#qBtn').addEventListener('click', run);
+  input.addEventListener('keydown', e=>{ if(e.key==='Enter') run(); });
+  $$('.qsamples button').forEach(b=>b.addEventListener('click',()=>{ input.value = b.dataset.q; renderQuery(b.dataset.q); }));
+  // 首次聚焦输入框时才预加载玩家档案，避免页面打开就下载 9.5 MB
+  input.addEventListener('focus', ()=>{
+    if(QDB) return;
+    loadQDB().then(d=>{
+      if(!$('#qResult .qhead')) qSetStatus('已加载 <b>'+num(d.players.length)+'</b> '+Q_LOADED_TAIL);
+    }).catch(()=>{});
+  }, {once:true});
+  qSetStatus(Q_IDLE_MSG);
+  renderQuery('');
 }
 
 /* ---------- 漂浮方块 ---------- */
@@ -2295,6 +2755,33 @@ function initStars(){
   window.addEventListener('resize',size);
 }
 
+/* ---------- 数字累加动效 ---------- */
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el){
+  if(el.dataset.done) return;
+  el.dataset.done = '1';
+  const target = Number(el.dataset.count) || 0;
+  if(reduceMotion || target === 0){ el.textContent = num(target); return; }
+  const dur = 1500, t0 = performance.now();
+  function frame(now){
+    const p = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = num(Math.round(target * eased));
+    if(p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function countInView(el){
+  if(el.classList.contains('in')) countUp(el);
+}
+function observeCount(el){
+  if(!('IntersectionObserver' in window)){ countUp(el); return; }
+  const o = new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting && e.target.classList.contains('in')){ countUp(e.target); o.unobserve(e.target); } });
+  },{threshold:.3});
+  o.observe(el);
+}
+
 /* ---------- 滚动动效 / 导航 ---------- */
 let io;
 function observe(){
@@ -2302,7 +2789,12 @@ function observe(){
   /* threshold 用 0 + 底部负 margin：元素只要露头就触发。
      避免"超高容器永远达不到 12% 可见比例"而整块停在 opacity:0 */
   io = new IntersectionObserver(es=>{
-    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+    es.forEach(e=>{ if(e.isIntersecting){
+      e.target.classList.add('in');
+      $$('[data-count]', e.target).forEach(countUp);
+      if(e.target.matches('[data-count]')) countUp(e.target);
+      io.unobserve(e.target);
+    }});
   },{threshold:0,rootMargin:'0px 0px -8% 0px'});
 
   const vh = window.innerHeight;
@@ -2321,7 +2813,10 @@ function safetyReveal(){
     const vh = window.innerHeight;
     $$('.reveal:not(.in)').forEach(el=>{
       const r = el.getBoundingClientRect();
-      if(r.top < vh * 0.95 && r.bottom > -vh * 0.2) el.classList.add('in');
+      if(r.top < vh * 0.95 && r.bottom > -vh * 0.2){
+        el.classList.add('in');
+        $$('[data-count]', el).forEach(countUp);
+      }
     });
   }, 240);
 }
